@@ -97,7 +97,7 @@ const TaskBoard = ({ users, projectId, me }: TaskBoardProps) => {
       >
         <div
           className={
-            "h-full min-h-0 overflow-x-auto flex gap-4 pb-2 scrollbar-custom"
+            "flex flex-col md:flex-row h-full min-h-0 overflow-y-auto gap-4 pb-2 w-full min-w-0 md:overflow-x-auto md:overflow-y-hidden scrollbar-custom"
           }
         >
           <TaskColumn projectId={projectId} status={"todo"} />
