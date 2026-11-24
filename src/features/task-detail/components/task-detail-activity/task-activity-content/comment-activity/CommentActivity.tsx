@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Textarea from "@/shared/components/inputs/Textarea.tsx";
 import Button from "@/shared/components/button/Button.tsx";
 import CommentActivityActions from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentActivityActions.tsx";
@@ -26,6 +26,7 @@ const CommentActivity = ({
   const { mutate } = useEditComment();
   const { onOpenRemovingComment } = useCommentStore();
   const { data: user } = useProfile();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isMe = user?.id === userId;
   const handleEditComment = () => {
     mutate({
@@ -41,6 +42,16 @@ const CommentActivity = ({
       setValue(content);
     }
   }, [content, editing]);
+
+  useEffect(() => {
+    if (editing && textareaRef.current) {
+      const textarea = textareaRef.current;
+      const end = textarea.value.length;
+
+      textarea.focus();
+      textarea.setSelectionRange(end, end);
+    }
+  }, [editing]);
 
   if (content === "") {
     return (
@@ -58,12 +69,12 @@ const CommentActivity = ({
       {isMe && editing ? (
         <>
           <Textarea
+            ref={textareaRef}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            autoFocus
             variant="inline"
-            rows={1}
-            className="min-h-5 text-sm leading-5"
+            rows={3}
+            className="min-h-15 w-full max-w-full text-sm leading-5 wrap-break-word"
           />
 
           <div className="mt-2 flex gap-2 justify-end">
@@ -94,7 +105,7 @@ const CommentActivity = ({
         <>
           <p
             onClick={() => setEditing(true)}
-            className="m-0 whitespace-pre-wrap cursor-text"
+            className="m-0 min-w-0 whitespace-pre-wrap wrap-break-word text-sm leading-5 cursor-text md:pr-16"
           >
             {content}
           </p>
