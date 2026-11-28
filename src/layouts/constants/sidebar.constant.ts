@@ -8,31 +8,31 @@ import {DASHBOARD, INBOX, LABELS, MY_TASKS, PROJECTS} from "@/shared/constants/r
 export const SIDEBAR: Sidebar[] = [
     {
         key: "dashboard",
-        label: "Dashboard",
+        label: "navigation.dashboard",
         icon: DashboardIcon,
         path: DASHBOARD
     },
     {
         key: "inbox",
-        label: "Inbox",
+        label: "navigation.inbox",
         icon: InboxIcon,
         path: INBOX
     },
     {
         key: "tasks",
-        label: "My Tasks",
+        label: "navigation.myTasks",
         icon: TasksIcon,
         path: MY_TASKS
     },
     {
         key: "projects",
-        label: "Projects",
+        label: "navigation.projects",
         icon: ProjectsIcon,
         path: PROJECTS
     },
     {
         key: "labels",
-        label: "Labels",
+        label: "navigation.labels",
         icon: LabelsIcon,
         path: LABELS
     }

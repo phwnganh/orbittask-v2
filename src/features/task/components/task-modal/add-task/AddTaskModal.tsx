@@ -12,6 +12,9 @@ import {useAddTask} from "@/features/task/hooks/useAddTask.ts";
 import {useEffect} from "react";
 import {format} from "date-fns";
 import type {Profile} from "@/features/auth/types/auth.type.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
+import Toast from "@/shared/components/feedback/Toast";
+import {useMessage} from "@/shared/hooks/useMessage.ts";
 
 type AddTaskModalProps = {
     isOpen: boolean;
@@ -22,10 +25,8 @@ type AddTaskModalProps = {
     status: Task["status"];
 }
 const AddTaskModal = ({isOpen, onClose, users, projectId, me, status}: AddTaskModalProps) => {
-    useEffect(() => {
-        form.setValue("status", status);
-    }, [status]);
-
+    const {t} = useAppTranslation();
+    const [message, setMessage] = useMessage();
     const form = useForm<CreateTaskFormValues>({
         resolver: zodResolver(createTaskSchema),
         defaultValues: {
@@ -39,11 +40,14 @@ const AddTaskModal = ({isOpen, onClose, users, projectId, me, status}: AddTaskMo
             status: status
         },
     })
+    useEffect(() => {
+        form.setValue("status", status);
+    }, [form, status]);
 
     const {mutate, isPending} = useAddTask()
 
     const handleSubmit = form.handleSubmit((data) => {
-        console.log(data)
+        setMessage({successMessage: "", errorMessage: ""});
         mutate({
             ...data,
 
@@ -51,6 +55,10 @@ const AddTaskModal = ({isOpen, onClose, users, projectId, me, status}: AddTaskMo
             due_date: format(data.due_date, 'yyyy-MM-dd')
         }, {
             onSuccess: () => {
+                setMessage({
+                    successMessage: t("task.create.success.message"),
+                    errorMessage: ""
+                });
                 form.reset({
                     title: "",
                     description: "",
@@ -62,13 +70,37 @@ const AddTaskModal = ({isOpen, onClose, users, projectId, me, status}: AddTaskMo
                     status: status
                 });
                 onClose?.()
+            },
+            onError: () => {
+                setMessage({
+                    successMessage: "",
+                    errorMessage: t("task.create.error.message")
+                });
             }
         })
     })
     return (
-        <FormModal isOpen={isOpen} title={"Create Task"} onSubmit={handleSubmit} onClose={onClose} isLoading={isPending}>
-            <TaskFormFields<CreateTaskFormValues> me={me} register={form.register} control={form.control} errors={form.formState.errors} status={status} users={users}/>
-        </FormModal>
+        <>
+            <FormModal isOpen={isOpen} title={t("task.create.title")} onSubmit={handleSubmit} onClose={onClose} isLoading={isPending}>
+                <TaskFormFields<CreateTaskFormValues> me={me} register={form.register} control={form.control} errors={form.formState.errors} status={status} users={users}/>
+            </FormModal>
+            {message.successMessage && (
+                <Toast
+                    variant="success"
+                    title={t("task.create.success.title")}
+                    message={message.successMessage}
+                    onClose={() => setMessage((current) => ({...current, successMessage: ""}))}
+                />
+            )}
+            {message.errorMessage && (
+                <Toast
+                    variant="error"
+                    title={t("task.create.error.title")}
+                    message={message.errorMessage}
+                    onClose={() => setMessage((current) => ({...current, errorMessage: ""}))}
+                />
+            )}
+        </>
     );
 };
 

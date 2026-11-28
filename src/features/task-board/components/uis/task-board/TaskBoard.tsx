@@ -17,8 +17,14 @@ import {
 } from "@dnd-kit/core";
 import type { Task, TaskStatus } from "@/features/task/types/task.type.ts";
 import { useState } from "react";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
 import TaskCard from "@/features/task/components/uis/task-card/TaskCard.tsx";
 import Toast from "@/shared/components/feedback/Toast";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
+import {
+  resolveErrorMessageKey,
+  resolveSuccessMessageKey,
+} from "@/shared/constants/message.constant.ts";
 
 type TaskBoardProps = {
   users?: Member[];
@@ -26,6 +32,7 @@ type TaskBoardProps = {
   me?: Profile | null;
 };
 const TaskBoard = ({ users, projectId, me }: TaskBoardProps) => {
+  const {t} = useAppTranslation();
   const {
     addTaskModal,
     onCloseAddTaskModal,
@@ -36,10 +43,7 @@ const TaskBoard = ({ users, projectId, me }: TaskBoardProps) => {
   } = useTaskStore();
   const [activeTask, setActiveTask] = useState<Task | null>(null);
   const { mutate } = useMoveTask();
-  const [message, setMessage] = useState({
-    successMessage: "",
-    errorMessage: "",
-  });
+  const [message, setMessage] = useMessage();
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -80,10 +84,16 @@ const TaskBoard = ({ users, projectId, me }: TaskBoardProps) => {
       },
       {
         onSuccess: (data) => {
-          setMessage({ ...message, successMessage: data.message });
+          setMessage({
+            ...message,
+            successMessage: resolveSuccessMessageKey(data.message),
+          });
         },
         onError: (error) => {
-          setMessage({ ...message, errorMessage: error.message });
+          setMessage({
+            ...message,
+            errorMessage: resolveErrorMessageKey(error.message),
+          });
         },
       },
     );
@@ -131,16 +141,16 @@ const TaskBoard = ({ users, projectId, me }: TaskBoardProps) => {
       {message.errorMessage && (
         <Toast
           variant="error"
-          title="Unable to move task"
-          message={message.errorMessage}
+          title={t("task.move.error")}
+          message={t(message.errorMessage)}
           onClose={() => setMessage({ ...message, errorMessage: "" })}
         />
       )}
       {message.successMessage && (
         <Toast
           variant="success"
-          title={"Move Task"}
-          message={message.successMessage}
+          title={t("task.move.success")}
+          message={t(message.successMessage)}
           onClose={() => setMessage({ ...message, successMessage: "" })}
         />
       )}

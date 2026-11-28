@@ -5,7 +5,11 @@ import type {Project} from "@/features/project/types/project.type.ts";
 import {projectPinKeys} from "@/features/project/constants/project-pin-query-key.constant.ts";
 import type {ProjectPin} from "@/features/project/types/project-pins.type.ts";
 import {projectKeys} from "@/features/project/constants/project-query-key.constant.ts";
-export const usePinProject = () => {
+export type UsePinProjectOptions = {
+    onSuccess?: () => void;
+    onError?: () => void;
+}
+export const usePinProject = (options?: UsePinProjectOptions) => {
     const {set, cancel, invalidate} = useReactQueryClient()
     return useMutation({
         mutationFn: ({project}: {project: Project}) => pinProjectApi(project.id),
@@ -28,8 +32,12 @@ export const usePinProject = () => {
                 optimisticPin: optimisticPin.id
             }
         },
+        onSuccess: () => {
+            options?.onSuccess?.()
+        },
         onError: () => {
             void invalidate(projectPinKeys.lists())
+            options?.onError?.()
         },
         onSettled: () => {
             void invalidate(projectPinKeys.lists())

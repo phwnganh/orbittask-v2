@@ -9,12 +9,14 @@ import TaskActivityCommentList from "@/features/task-detail/components/task-deta
 import type { CommentWithReplies } from "../../types/comment.type";
 import { useState } from "react";
 import type { Profile } from "@/features/auth/types/auth.type";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskDetailActivityProps = {
   task: Task;
   me?: Profile | null;
 };
 const TaskDetailActivity = ({ task, me }: TaskDetailActivityProps) => {
+  const {t} = useAppTranslation();
   const [replyingTo, setReplyingTo] = useState<CommentWithReplies | null>(null);
 
   const handleReply = (comment: CommentWithReplies) => {
@@ -22,12 +24,12 @@ const TaskDetailActivity = ({ task, me }: TaskDetailActivityProps) => {
   };
   return (
     <div className={"flex flex-col h-full min-h-0"}>
-      <h3 className={"font-semibold mb-4 shrink-0"}>Activity</h3>
+      <h3 className={"font-semibold mb-4 shrink-0"}>{t("task.detail.activity")}</h3>
 
       <Tabs defaultValue="comments" className="flex flex-col flex-1 min-h-0">
         <TabsList className="self-start shrink-0">
-          <TabsTrigger value="comments">Comments</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="comments">{t("task.detail.comments")}</TabsTrigger>
+          <TabsTrigger value="history">{t("task.detail.history")}</TabsTrigger>
         </TabsList>
         <div className="mt-4 px-2 flex-1 min-h-0 overflow-y-auto scrollbar-custom">
           <TabsContent value="comments" className="min-h-full">

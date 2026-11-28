@@ -6,15 +6,18 @@ import { VERIFIED_ACCOUNT } from "@/shared/constants/route.constant.ts";
 import { useRegister } from "@/features/auth/hooks/useRegister.ts";
 import type { RegisterPayload } from "@/features/auth/types/auth.type.ts";
 import Toast from "@/shared/components/feedback/Toast";
+import { useMessage } from "@/shared/hooks/useMessage";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const RegisterFormSection = () => {
+  const {t} = useAppTranslation();
   const [values, setValues] = useState<RegisterPayload>({
     email: "",
     password: "",
     first_name: "",
     last_name: "",
   });
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [message, setMessage] = useMessage();
 
   const navigate = useNavigate();
 
@@ -44,7 +47,10 @@ const RegisterFormSection = () => {
           });
         },
         onError: (error) => {
-          setErrorMessage(error.message);
+          setMessage({
+            errorMessage: error.message,
+            successMessage: ""
+          });
         },
       },
     );
@@ -64,7 +70,7 @@ const RegisterFormSection = () => {
                 htmlFor={"firstName"}
                 className={"text-xs sm:text-sm font-medium"}
               >
-                First Name<span className={"ml-2 text-error"}>*</span>
+                {t("auth.register.firstName")}<span className={"ml-2 text-error"}>*</span>
               </label>
               <Input
                 className={"text-sm"}
@@ -76,7 +82,7 @@ const RegisterFormSection = () => {
                 value={values.first_name}
                 onChange={handleChange}
                 name={"first_name"}
-                placeholder={"Enter your first name"}
+                placeholder={t("auth.register.firstNamePlaceholder")}
               />
               <span
                 id={"firstName-error"}
@@ -89,7 +95,7 @@ const RegisterFormSection = () => {
                 htmlFor={"lastName"}
                 className={"text-xs sm:text-sm font-medium"}
               >
-                Last Name<span className={"ml-2 text-error"}>*</span>
+                {t("auth.register.lastName")}<span className={"ml-2 text-error"}>*</span>
               </label>
               <Input
                 className={"text-sm"}
@@ -101,7 +107,7 @@ const RegisterFormSection = () => {
                 value={values.last_name}
                 onChange={handleChange}
                 name={"last_name"}
-                placeholder={"Enter your last name"}
+                placeholder={t("auth.register.lastNamePlaceholder")}
               />
               <span
                 id={"lastName-error"}
@@ -116,7 +122,7 @@ const RegisterFormSection = () => {
               htmlFor={"email"}
               className={"text-xs sm:text-sm font-medium"}
             >
-              Email<span className={"ml-2 text-error"}>*</span>
+              {t("auth.login.email")}<span className={"ml-2 text-error"}>*</span>
             </label>
             <Input
               className={"text-sm"}
@@ -128,7 +134,7 @@ const RegisterFormSection = () => {
               aria-describedby={"email-error"}
               value={values.email}
               onChange={handleChange}
-              placeholder={"Enter your email"}
+              placeholder={t("auth.login.emailPlaceholder")}
             />
             <span
               id={"email-error"}
@@ -141,7 +147,7 @@ const RegisterFormSection = () => {
               htmlFor={"password"}
               className={"text-xs sm:text-sm font-medium"}
             >
-              Password<span className={"ml-2 text-error"}>*</span>
+              {t("auth.login.password")}<span className={"ml-2 text-error"}>*</span>
             </label>
             <Input
               className={"text-sm"}
@@ -153,7 +159,7 @@ const RegisterFormSection = () => {
               aria-describedby={"password-error"}
               value={values.password}
               onChange={handleChange}
-              placeholder={"Enter your password"}
+              placeholder={t("auth.login.passwordPlaceholder")}
             />
             <span
               id={"password-error"}
@@ -167,15 +173,15 @@ const RegisterFormSection = () => {
           type={"submit"}
           className={"font-semibold"}
         >
-          {isPending ? "Registering..." : "Register"}
+          {isPending ? t("auth.register.registering") : t("auth.register.action")}
         </Button>
       </form>
-      {errorMessage && (
+      {message.errorMessage && (
         <Toast
           variant={"error"}
-          title={"Failed to signup"}
-          message={errorMessage}
-          onClose={() => setErrorMessage("")}
+          title={t("auth.register.failed")}
+          message={message.errorMessage}
+          onClose={() => setMessage({errorMessage: "", successMessage: ""})}
         />
       )}
     </>

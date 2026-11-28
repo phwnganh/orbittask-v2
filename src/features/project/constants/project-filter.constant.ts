@@ -1,11 +1,11 @@
 import type {SortFilter} from "@/features/project/types/project-filter.type.ts";
 
 export const SORT_OPTIONS: {label: string; value: SortFilter}[] = [
-    {label: "Smart", value: "smart"},
-    {label: "Most Overdue", value: "overdue_desc"},
-    {label: "Most My Tasks", value: "my_tasks_desc"},
-    {label: "Newest First", value: "newest"},
-    {label: "Oldest First", value: "oldest"},
-    {label: "Name (A → Z)", value: "name_asc"},
-    {label: "Name (Z → A)", value: "name_desc"}
+    {label: "project.sort.smart", value: "smart"},
+    {label: "project.sort.overdue", value: "overdue_desc"},
+    {label: "project.sort.myTasks", value: "my_tasks_desc"},
+    {label: "project.sort.newest", value: "newest"},
+    {label: "project.sort.oldest", value: "oldest"},
+    {label: "project.sort.nameAsc", value: "name_asc"},
+    {label: "project.sort.nameDesc", value: "name_desc"}
 ]

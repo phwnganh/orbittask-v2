@@ -6,14 +6,14 @@ export const getProjectCardItemMenu = (isPinned?: boolean): {
 }[] => {
     return [
         {
-            label: "Edit",
+            label: "common.edit",
             value: "edit",
         },
         {
-            label: isPinned ? "Unpinned Project" : "Pin Project",
+            label: isPinned ? "project.card.unpin" : "project.card.pin",
             value: isPinned ? "unpin" : "pin"
         },
-        {label: "Archive", value: "archive"},
-        {label: "Delete", value: "delete"},
+        {label: "project.card.archive", value: "archive"},
+        {label: "common.delete", value: "delete"},
     ]
 }

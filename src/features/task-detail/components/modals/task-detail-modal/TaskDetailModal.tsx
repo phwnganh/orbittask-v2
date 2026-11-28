@@ -4,8 +4,10 @@ import Button from "@/shared/components/button/Button.tsx";
 import TaskDetailInfo from "@/features/task-detail/components/uis/TaskDetailInfo";
 import TaskDetailActivity from "@/features/task-detail/components/uis/TaskDetailActivity.tsx";
 import { useProfile } from "@/features/profile/hooks/useProfile";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const TaskDetailModal = () => {
+  const {t} = useAppTranslation();
   const { openTaskDetail, onCloseTaskDetail } = useTaskDetailStore();
   const {data: me} = useProfile()
   return (
@@ -18,7 +20,7 @@ const TaskDetailModal = () => {
         className={"flex h-[90vh] max-h-[90vh] w-full flex-col overflow-hidden"}
       >
         <BaseModal.Header
-          title={openTaskDetail.selectedTask?.title || "View Task Detail"}
+          title={openTaskDetail.selectedTask?.title || t("task.detail.viewTitle")}
           onClose={onCloseTaskDetail}
         />
         <BaseModal.Body
@@ -42,7 +44,7 @@ const TaskDetailModal = () => {
             onClick={onCloseTaskDetail}
             className={"w-full sm:w-auto"}
           >
-            Close
+            {t("common.close")}
           </Button>
         </BaseModal.Footer>
       </BaseModal.Content>

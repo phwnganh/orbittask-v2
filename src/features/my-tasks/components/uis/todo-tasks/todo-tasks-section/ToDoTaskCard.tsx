@@ -2,12 +2,14 @@ import Badge from "@/shared/components/data-display/Badge.tsx";
 import { getTaskPriorityBadgeVariant } from "@/features/task/utils/task-priority.util.ts";
 import type { MyTask } from "@/features/my-tasks/types/my-task.type.ts";
 import MarkedDotButton from "@/shared/components/button/MarkedDotButton";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TodoTaskCardProps = {
   task: MyTask;
   onComplete: (task: MyTask) => void;
 };
 const ToDoTaskCard = ({ task, onComplete }: TodoTaskCardProps) => {
+  const {t} = useAppTranslation();
   return (
     <div
       className={
@@ -30,7 +32,7 @@ const ToDoTaskCard = ({ task, onComplete }: TodoTaskCardProps) => {
               className={"capitalize text-[10px] sm:text-xs"}
               variant={getTaskPriorityBadgeVariant(task.priority)}
             >
-              {task.priority}
+              {t(`myTasks.priority.${task.priority}`)}
             </Badge>
 
             <span className={"text-[10px] sm:text-xs text-text-muted"}>

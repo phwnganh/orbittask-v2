@@ -4,6 +4,7 @@ import DropdownSubmenuContent from "@/shared/components/dropdown/DropdownSubmenu
 import { useTaskBoardStore } from "@/features/task-board/stores/task-board.store.ts";
 import type { Task } from "@/features/task/types/task.type.ts";
 import DropdownSelectedItem from "@/shared/components/dropdown/DropdownSelectedItem";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskColumnPrioritySubmenuProps = {
   label: string;
@@ -13,6 +14,7 @@ const TaskColumnPrioritySubmenu = ({
   label,
   status,
 }: TaskColumnPrioritySubmenuProps) => {
+  const {t} = useAppTranslation();
   const { setSort, sorts } = useTaskBoardStore();
   return (
     <DropdownSubmenu>
@@ -23,13 +25,13 @@ const TaskColumnPrioritySubmenu = ({
           selected={sorts[status] === "priority_high_to_low"}
           onClick={() => setSort(status, "priority_high_to_low")}
         >
-          High to Low
+          {t("task.board.sort.highToLow")}
         </DropdownSelectedItem>
         <DropdownSelectedItem
           selected={sorts[status] === "priority_low_to_high"}
           onClick={() => setSort(status, "priority_low_to_high")}
         >
-          Low to High
+          {t("task.board.sort.lowToHigh")}
         </DropdownSelectedItem>
       </DropdownSubmenuContent>
     </DropdownSubmenu>

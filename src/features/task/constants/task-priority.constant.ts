@@ -1,17 +1,17 @@
 export const TASK_PRIORITIES = [
     {
         value: "low",
-        label: "Low",
+        label: "task.priority.low",
         variant: "success"
     },
     {
         value: "medium",
-        label: "Medium",
+        label: "task.priority.medium",
         variant: "warning"
     },
     {
         value: "high",
-        label: "High",
+        label: "task.priority.high",
         variant: "error"
     }
 ] as const;

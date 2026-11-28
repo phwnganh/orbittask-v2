@@ -9,17 +9,17 @@ type ProjectStatusConfig = {
 }
 export const PROJECT_STATUS: Record<ProjectHealth, ProjectStatusConfig> = {
     on_track: {
-        label: "On Track",
+        label: "project.status.onTrack",
         badgeVariant: "info",
         progressVariant: "default"
     },
     at_risk: {
-        label: "At Risk",
+        label: "project.status.atRisk",
         badgeVariant: "warning",
         progressVariant: "warning"
     },
     completed: {
-        label: "Completed",
+        label: "project.status.completed",
         badgeVariant: "success",
         progressVariant: "success"
     }

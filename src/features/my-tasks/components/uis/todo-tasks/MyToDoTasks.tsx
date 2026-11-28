@@ -4,18 +4,21 @@ import ToDoTaskCard from "@/features/my-tasks/components/uis/todo-tasks/todo-tas
 import type { MyTask } from "@/features/my-tasks/types/my-task.type.ts";
 import { useCompleteTask } from "@/features/my-tasks/hooks/useCompleteTask";
 import Toast from "@/shared/components/feedback/Toast";
-import { useState } from "react";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
+import {
+  resolveErrorMessageKey,
+  resolveSuccessMessageKey,
+} from "@/shared/constants/message.constant.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type MyToDoTasksProps = {
   selectedDate: Date;
   selectedDateTasks?: MyTask[];
 };
 const MyToDoTasks = ({ selectedDate, selectedDateTasks }: MyToDoTasksProps) => {
+  const { t } = useAppTranslation();
   const { mutate } = useCompleteTask();
-  const [message, setMessage] = useState({
-    errorMessage: "",
-    successMessage: "",
-  });
+  const [message, setMessage] = useMessage();
 
   const handleCompleteTask = (task: MyTask) => {
     setMessage({ errorMessage: "", successMessage: "" });
@@ -23,10 +26,16 @@ const MyToDoTasks = ({ selectedDate, selectedDateTasks }: MyToDoTasksProps) => {
       { task_id: task.id, project_id: task.project_id },
       {
         onSuccess: (data) => {
-          setMessage({ errorMessage: "", successMessage: data.message });
+          setMessage({
+            errorMessage: "",
+            successMessage: resolveSuccessMessageKey(data.message),
+          });
         },
         onError: (error) => {
-          setMessage({ errorMessage: error.message, successMessage: "" });
+          setMessage({
+            errorMessage: resolveErrorMessageKey(error.message),
+            successMessage: "",
+          });
         },
       },
     );
@@ -66,8 +75,8 @@ const MyToDoTasks = ({ selectedDate, selectedDateTasks }: MyToDoTasksProps) => {
       {message.errorMessage && (
         <Toast
           variant="error"
-          title="Unable to complete task"
-          message={message.errorMessage}
+          title={t("myTasks.complete.error.title")}
+          message={t(message.errorMessage)}
           onClose={() =>
             setMessage((current) => ({ ...current, errorMessage: "" }))
           }
@@ -76,8 +85,8 @@ const MyToDoTasks = ({ selectedDate, selectedDateTasks }: MyToDoTasksProps) => {
       {message.successMessage && (
         <Toast
           variant="success"
-          title="Complete Task"
-          message={message.successMessage}
+          title={t("myTasks.complete.success.title")}
+          message={t(message.successMessage)}
           onClose={() =>
             setMessage((current) => ({ ...current, successMessage: "" }))
           }

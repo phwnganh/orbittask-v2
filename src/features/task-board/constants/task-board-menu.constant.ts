@@ -2,23 +2,23 @@ import type {TaskBoardMenuItem} from "@/features/task-board/types/task-board-men
 
 export const TASK_BOARD_MENU: {label: string; value: TaskBoardMenuItem}[] = [
     {
-        label: "Newest",
+        label: "task.board.sort.newest",
         value: "newest"
     },
     {
-        label: "Oldest",
+        label: "task.board.sort.oldest",
         value: "oldest"
     },
     {
-        label: "Priority",
+        label: "task.board.sort.priority",
         value: "priority"
     },
     {
-        label: "Due Date",
+        label: "task.board.sort.dueDate",
         value: "due_date"
     },
     {
-        label: "Title",
+        label: "task.board.sort.title",
         value: "title"
     }
 ]

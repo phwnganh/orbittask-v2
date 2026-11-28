@@ -6,11 +6,13 @@ import TaskColumnTitleSubmenu from "@/features/task-board/components/uis/task-co
 import { useTaskBoardStore } from "@/features/task-board/stores/task-board.store.ts";
 import type { Task } from "@/features/task/types/task.type.ts";
 import DropdownSelectedItem from "@/shared/components/dropdown/DropdownSelectedItem";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskColumnMenuProps = {
   status: Task["status"];
 };
 const TaskColumnMenu = ({ status }: TaskColumnMenuProps) => {
+  const {t} = useAppTranslation();
   const { setSort, sorts } = useTaskBoardStore();
   const handleSelectMenuItem = (value: TaskBoardMenuItem) => {
     switch (value) {
@@ -32,7 +34,7 @@ const TaskColumnMenu = ({ status }: TaskColumnMenuProps) => {
               <TaskColumnPrioritySubmenu
                 key={item.value}
                 status={status}
-                label={item.label}
+                label={t(item.label)}
               />
             );
           case "due_date":
@@ -40,7 +42,7 @@ const TaskColumnMenu = ({ status }: TaskColumnMenuProps) => {
               <TaskColumnDueDateSubmenu
                 key={item.value}
                 status={status}
-                label={item.label}
+                label={t(item.label)}
               />
             );
           case "title":
@@ -48,18 +50,19 @@ const TaskColumnMenu = ({ status }: TaskColumnMenuProps) => {
               <TaskColumnTitleSubmenu
                 key={item.value}
                 status={status}
-                label={item.label}
+                label={t(item.label)}
               />
             );
           default:
             return (
               <DropdownSelectedItem
+                key={item.value}
                 selected={item.value === sorts[status]}
                 onClick={() => {
                   handleSelectMenuItem(item.value);
                 }}
               >
-                {item.label}
+                {t(item.label)}
               </DropdownSelectedItem>
             );
         }

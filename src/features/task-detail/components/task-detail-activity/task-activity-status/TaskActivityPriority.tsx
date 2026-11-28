@@ -4,11 +4,13 @@ import type {TaskPriority} from "@/features/task/types/task.type.ts";
 import Badge from "@/shared/components/data-display/Badge.tsx";
 import {getTaskPriorityBadgeVariant} from "@/features/task/utils/task-priority.util.ts";
 import {getTaskActivityPriorityDisplayed} from "@/features/task-detail/utils/task-activity-priority.util.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type TaskActivityPriorityProps = {
     activity: Activity;
 }
 
 const TaskActivityPriority = ({activity}: TaskActivityPriorityProps) => {
+    const {t} = useAppTranslation();
     const fromPriority = activity.metadata?.from as TaskPriority | undefined;
     const toPriority = activity.metadata?.to as TaskPriority | undefined;
 
@@ -17,7 +19,7 @@ const TaskActivityPriority = ({activity}: TaskActivityPriorityProps) => {
     }
 
     return (
-        <TaskActivityChanged label={"Change Priority:"} from={
+        <TaskActivityChanged label={t("activity.changePriority")} from={
             <div className={"flex items-center gap-2"}>
                 <Badge size={"sm"} variant={getTaskPriorityBadgeVariant(fromPriority)}>{getTaskActivityPriorityDisplayed(fromPriority)}</Badge>
             </div>

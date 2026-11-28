@@ -13,10 +13,12 @@ import { useMemberFilterStore } from "@/features/member/stores/member-filter.sto
 import { useProfile } from "@/features/profile/hooks/useProfile.ts";
 import { useViewProjectDetail } from "@/features/project/hooks/useViewProjects";
 import ProjectHeaderSkeleton from "@/features/project/components/layouts/ProjectHeaderSkeleton";
-import { useState } from "react";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
 import Toast from "@/shared/components/feedback/Toast";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const ProjectDetailPage = () => {
+  const { t } = useAppTranslation();
   const { id } = useParams();
   if (!id) return null;
   const { keyword } = useMemberStore();
@@ -40,10 +42,7 @@ const ProjectDetailPage = () => {
   const { data: project, isLoading: isProjectLoading } =
     useViewProjectDetail(id);
 
-  const [message, setMessage] = useState({
-    errorMessage: "",
-    successMessage: "",
-  });
+  const [message, setMessage] = useMessage();
   const isLoading = isMembersLoading || isProjectLoading;
 
   return (
@@ -75,7 +74,7 @@ const ProjectDetailPage = () => {
       {message.errorMessage && (
         <Toast
           variant="error"
-          title="Unable to invite members"
+          title={t("project.detail.inviteErrorTitle")}
           message={message.errorMessage}
           onClose={() =>
             setMessage((current) => ({ ...current, errorMessage: "" }))
@@ -85,7 +84,7 @@ const ProjectDetailPage = () => {
       {message.successMessage && (
         <Toast
           variant="success"
-          title="Invite Members"
+          title={t("project.detail.inviteSuccessTitle")}
           message={message.successMessage}
           onClose={() =>
             setMessage((current) => ({ ...current, successMessage: "" }))

@@ -4,10 +4,12 @@ import {getTaskStatusBadgeVariant} from "@/features/task/utils/task-status.util.
 import type {Activity} from "@/features/task-detail/types/activity.type.ts";
 import {getTaskActivityStatusDisplayed} from "@/features/task-detail/utils/task-activity-status.util.ts";
 import type { TaskStatus } from "@/features/task/types/task.type";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type TaskActivityStatusProps = {
     activity: Activity;
 }
 const TaskActivityStatus = ({activity}: TaskActivityStatusProps) => {
+    const {t} = useAppTranslation();
     const fromStatus = activity.metadata?.from as TaskStatus | undefined;
     const toStatus = activity.metadata?.to as TaskStatus | undefined;
 
@@ -15,7 +17,7 @@ const TaskActivityStatus = ({activity}: TaskActivityStatusProps) => {
         return null;
     }
     return (
-        <TaskActivityChanged label={"Change Status:"} from={
+        <TaskActivityChanged label={t("activity.changeStatus")} from={
             <div className={"flex items-center gap-2"}>
                 <Badge size={"sm"} variant={getTaskStatusBadgeVariant(fromStatus)}>{getTaskActivityStatusDisplayed(fromStatus)}</Badge>
             </div>

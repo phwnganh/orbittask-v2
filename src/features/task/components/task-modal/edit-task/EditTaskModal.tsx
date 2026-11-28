@@ -7,12 +7,14 @@ import {
 } from "@/features/task/schemas/task.schema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEditTask } from "@/features/task/hooks/useEditTask.ts";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import TaskFormFields from "@/features/task/components/task-form/TaskFormFields.tsx";
 import { format, parseISO } from "date-fns";
 import type { Member } from "@/features/member/types/member.type.ts";
 import type { Profile } from "@/features/auth/types/auth.type.ts";
 import Toast from "@/shared/components/feedback/Toast";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type EditTaskModalProps = {
   isOpen: boolean;
@@ -21,11 +23,9 @@ type EditTaskModalProps = {
   users?: Member[];
 };
 const EditTaskModal = ({ isOpen, onClose, users, me }: EditTaskModalProps) => {
+  const { t } = useAppTranslation();
   const { selectedTask } = useTaskStore();
-  const [message, setMessage] = useState({
-    errorMessage: "",
-    successMessage: "",
-  });
+  const [message, setMessage] = useMessage();
   const isCreator = me?.id === selectedTask?.created_by;
   const isOwner = me?.id === selectedTask?.project_owner_id;
 
@@ -59,7 +59,7 @@ const EditTaskModal = ({ isOpen, onClose, users, me }: EditTaskModalProps) => {
   const handleSubmit = form.handleSubmit((data) => {
     if (!selectedTask) return;
 
-    setMessage({ ...message, errorMessage: "" });
+    setMessage({ successMessage: "", errorMessage: "" });
     mutate(
       {
         task_id: selectedTask.id,
@@ -78,11 +78,18 @@ const EditTaskModal = ({ isOpen, onClose, users, me }: EditTaskModalProps) => {
       },
       {
         onSuccess: () => {
+          setMessage({
+            successMessage: t("task.edit.success.message"),
+            errorMessage: "",
+          });
           form.reset();
           onClose?.();
         },
-        onError: (error) => {
-          setMessage({ ...message, errorMessage: error.message });
+        onError: () => {
+          setMessage({
+            successMessage: "",
+            errorMessage: t("task.edit.error.message"),
+          });
         },
       },
     );
@@ -91,7 +98,7 @@ const EditTaskModal = ({ isOpen, onClose, users, me }: EditTaskModalProps) => {
     <>
       <FormModal
         isOpen={isOpen}
-        title={"Edit Task"}
+        title={t("task.edit.title")}
         onSubmit={handleSubmit}
         onClose={onClose}
         isLoading={isPending}
@@ -108,12 +115,20 @@ const EditTaskModal = ({ isOpen, onClose, users, me }: EditTaskModalProps) => {
         />
       </FormModal>
 
-      {isOpen && message.errorMessage && (
+      {message.errorMessage && (
         <Toast
           variant="error"
-          title="Unable to update task"
+          title={t("task.edit.error.title")}
           message={message.errorMessage}
           onClose={() => setMessage({ ...message, errorMessage: "" })}
+        />
+      )}
+      {message.successMessage && (
+        <Toast
+          variant="success"
+          title={t("task.edit.success.title")}
+          message={message.successMessage}
+          onClose={() => setMessage({ ...message, successMessage: "" })}
         />
       )}
     </>

@@ -1,8 +1,10 @@
 import EmptyState from "@/shared/components/feedback/EmptyState.tsx";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const MyTaskEmpty = () => {
+    const {t} = useAppTranslation();
     return (
-        <EmptyState title={"No tasks scheduled"} description={"You've all caught up!"}/>
+        <EmptyState title={t("myTasks.empty.title")} description={t("myTasks.empty.description")}/>
     );
 };
 

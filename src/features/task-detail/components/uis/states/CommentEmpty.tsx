@@ -1,8 +1,10 @@
 import EmptyState from "@/shared/components/feedback/EmptyState.tsx";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const CommentEmpty = () => {
+    const {t} = useAppTranslation();
     return (
-        <EmptyState title={"No comments"} description={"Add a comment to start the conversation."}/>
+        <EmptyState title={t("comment.empty.title")} description={t("comment.empty.description")}/>
     );
 };
 

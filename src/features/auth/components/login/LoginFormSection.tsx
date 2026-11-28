@@ -7,13 +7,16 @@ import { useLogin } from "@/features/auth/hooks/useLogin.ts";
 import type { LoginPayload } from "@/features/auth/types/auth.type.ts";
 import { getAuthLoginErrorMessage } from "@/shared/utils/auth-error.ts";
 import Toast from "@/shared/components/feedback/Toast";
+import { useMessage } from "@/shared/hooks/useMessage";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const LoginFormSection = () => {
+  const {t} = useAppTranslation();
   const [values, setValues] = useState<LoginPayload>({
     email: "",
     password: "",
   });
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [message, setMessage] = useMessage();
   const { mutate, isPending } = useLogin();
   const navigate = useNavigate();
 
@@ -32,7 +35,10 @@ const LoginFormSection = () => {
         navigate("/");
       },
       onError: (error) => {
-        setErrorMessage(getAuthLoginErrorMessage(error.message));
+        setMessage({
+          errorMessage: getAuthLoginErrorMessage(error.message),
+          successMessage: ""
+        });
       },
     });
   };
@@ -46,7 +52,7 @@ const LoginFormSection = () => {
       >
         <div className={"flex flex-col gap-1"}>
           <label htmlFor={"email"} className={"text-xs sm:text-sm font-medium"}>
-            Email<span className={"ml-2 text-error"}>*</span>
+            {t("auth.login.email")}<span className={"ml-2 text-error"}>*</span>
           </label>
           <Input
             className={"text-sm"}
@@ -58,7 +64,7 @@ const LoginFormSection = () => {
             aria-describedby={"email-error"}
             value={values.email}
             onChange={handleChange}
-            placeholder={"Enter your email"}
+            placeholder={t("auth.login.emailPlaceholder")}
           />
           <span
             id={"email-error"}
@@ -71,7 +77,7 @@ const LoginFormSection = () => {
             htmlFor={"password"}
             className={"text-xs sm:text-sm font-medium"}
           >
-            Password<span className={"ml-2 text-error"}>*</span>
+            {t("auth.login.password")}<span className={"ml-2 text-error"}>*</span>
           </label>
           <Input
             className={"text-sm"}
@@ -83,7 +89,7 @@ const LoginFormSection = () => {
             aria-describedby={"password-error"}
             value={values.password}
             onChange={handleChange}
-            placeholder={"Enter your password"}
+            placeholder={t("auth.login.passwordPlaceholder")}
           />
           <span
             id={"password-error"}
@@ -98,7 +104,7 @@ const LoginFormSection = () => {
               "text-primary hover:text-primary-hover text-sm transition"
             }
           >
-            Forgot Password?
+            {t("auth.login.forgotPassword")}
           </Link>
         </div>
         <Button
@@ -106,16 +112,16 @@ const LoginFormSection = () => {
           type={"submit"}
           className={"font-semibold"}
         >
-          {isPending ? "Logging in..." : "Login"}
+          {isPending ? t("auth.login.loggingIn") : t("auth.login.action")}
         </Button>
       </form>
 
-      {errorMessage && (
+      {message.errorMessage && (
         <Toast
           variant={"error"}
-          title={"Failed to login"}
-          message={errorMessage}
-          onClose={() => setErrorMessage("")}
+          title={t("auth.login.failed")}
+          message={message.errorMessage}
+          onClose={() => setMessage({errorMessage: "", successMessage: ""})}
         />
       )}
     </>

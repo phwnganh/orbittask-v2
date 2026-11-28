@@ -3,10 +3,12 @@ import type {Task} from "@/features/task/types/task.type.ts";
 import {TASK_CARD_MENU} from "@/features/task/constants/task-card-menu.constant.ts";
 import DropdownItem from "@/shared/components/dropdown/DropdownItem.tsx";
 import {useTaskStore} from "@/features/task/stores/task.store.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type TaskCardMenuProps = {
     task: Task;
 }
 const TaskCardMenu = ({task}: TaskCardMenuProps) => {
+    const {t} = useAppTranslation();
     const {onOpenEditTaskModal, onOpenDeleteTaskModal} = useTaskStore()
     const handleSelectMenuItem = (value: TaskCardMenuItem)=> {
         switch (value) {
@@ -27,7 +29,7 @@ const TaskCardMenu = ({task}: TaskCardMenuProps) => {
                     handleSelectMenuItem(item.value)
                 }}>
                     <span className={"flex items-center w-full"}>
-                        {item.label}
+                        {t(item.label)}
                     </span>
                 </DropdownItem>
             ))}
