@@ -1,0 +1,31 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "inbox": {
+    "complete": {
+      "error": {
+        "title": "Unable to complete task"
+      },
+      "success": {
+        "title": "Complete Task"
+      }
+    }
+  },
+  "project": {
+    "delete": {
+      "title": "Delete Project",
+      "confirmation": "Are you sure to delete the {{name}} project?",
+      "loading": "Deleting...",
+      "success": {
+        "title": "Project deleted",
+        "message": "Project deleted successfully"
+      },
+      "error": {
+        "title": "Unable to delete project",
+        "message": "Failed to delete project"
+      }
+    }
+  }
+}

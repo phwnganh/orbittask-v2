@@ -1,0 +1,31 @@
+{
+  "common": {
+    "cancel": "Hủy",
+    "delete": "Xóa"
+  },
+  "inbox": {
+    "complete": {
+      "error": {
+        "title": "Không thể hoàn thành công việc"
+      },
+      "success": {
+        "title": "Hoàn thành công việc"
+      }
+    }
+  },
+  "project": {
+    "delete": {
+      "title": "Xóa dự án",
+      "confirmation": "Bạn có chắc chắn muốn xóa dự án {{name}} không?",
+      "loading": "Đang xóa...",
+      "success": {
+        "title": "Đã xóa dự án",
+        "message": "Xóa dự án thành công"
+      },
+      "error": {
+        "title": "Không thể xóa dự án",
+        "message": "Xóa dự án thất bại"
+      }
+    }
+  }
+}
