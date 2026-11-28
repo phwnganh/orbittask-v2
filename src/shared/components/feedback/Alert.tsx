@@ -81,7 +81,7 @@ const Alert = ({
       role={variant === "error" ? "alert" : "status"}
       className={`${baseClass} ${variants[variant]} ${className} transition-all duration-200 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
     >
-      <div className={"text-lg mt-0.5"}>{iconMap[variant]}</div>
+      <div className={"mt-0.5"}>{iconMap[variant]}</div>
 
       <div className={"flex-1"}>
         {title && <p className={"font-semibold text-text-primary"}>{title}</p>}
