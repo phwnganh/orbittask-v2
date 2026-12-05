@@ -14,7 +14,7 @@ const PostLoginLayout = () => {
       <NotificationRealtimeListener userId={session?.user?.id} />
       <div className="flex h-screen bg-bg-primary overflow-hidden">
         <Sidebar profile={profile ?? undefined} />
-        <div className={`flex flex-col flex-1`}>
+        <div className={`flex flex-col flex-1 min-w-0 min-h-0`}>
           <Header profile={profile ?? undefined} />
           <main className="flex-1 min-h-0 overflow-hidden p-6">
             <Outlet />

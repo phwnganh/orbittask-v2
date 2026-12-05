@@ -21,7 +21,7 @@ const TaskColumnHeader = ({status, tasks}: TaskColumnHeaderProps) => {
                 <span className={"text-sm text-text-secondary"}>{tasks?.length}</span>
             </div>
             <Dropdown>
-                <DropdownTrigger>
+                <DropdownTrigger<HTMLButtonElement>>
                     {(props) => <MenuDotsButton {...props}/>}
                 </DropdownTrigger>
                 <DropdownContent>

@@ -11,6 +11,7 @@ import { useMemberStore } from "@/features/member/stores/member.store.ts";
 import type { Member } from "@/features/member/types/member.type.ts";
 import type { Profile } from "@/features/auth/types/auth.type.ts";
 import { getUserDisplayName } from "@/features/task-detail/utils/task-activity-user-display.util";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskAssigneeFieldProps<T extends FieldValues> = {
   control: Control<T>;
@@ -24,11 +25,12 @@ const TaskAssigneeField = <T extends FieldValues>({
   users,
   me,
 }: TaskAssigneeFieldProps<T>) => {
+  const {t} = useAppTranslation();
   const { keyword, setKeyword } = useMemberStore();
   return (
     <div className={"flex flex-col gap-1.5"}>
       <label className={"text-sm text-text-secondary font-medium"}>
-        Assignee
+        {t("task.form.assignee")}
       </label>
       <Controller
         control={control}
@@ -38,7 +40,7 @@ const TaskAssigneeField = <T extends FieldValues>({
           );
           return (
             <SearchSelect
-              placeholder={"Select assignee"}
+              placeholder={t("task.form.assigneePlaceholder")}
               selected={selectedUser ? [selectedUser] : []}
               keyword={keyword}
               onSelected={(user) => {

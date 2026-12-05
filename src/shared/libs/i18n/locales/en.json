@@ -1,0 +1,457 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "saving": "Saving...",
+    "confirm": "Confirm",
+    "confirmDelete": "Are you sure you want to delete the {{name}} {{type}}?",
+    "or": "OR",
+    "previous": "Prev",
+    "next": "Next",
+    "edit": "Edit",
+    "clearAll": "Clear All",
+    "change": "Change",
+    "close": "Close",
+    "types": {
+      "project": "project",
+      "task": "task",
+      "comment": "comment"
+    }
+  },
+  "auth": {
+    "login": {
+      "invalidCredentials": "Invalid email or password",
+      "emailNotConfirmed": "Please verify your email before logging in",
+      "tooManyAttempts": "Too many attempts. Please try again later",
+      "somethingWentWrong": "Something went wrong",
+      "loginFailed": "Login failed. Please try again later",
+      "title": "Login To Your Account",
+      "subtitle": "Welcome back! Please enter your credentials!",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot Password?",
+      "loggingIn": "Logging in...",
+      "action": "Login",
+      "failed": "Failed to login",
+      "noAccount": "Don't have an account?"
+    },
+    "register": {
+      "title": "Create An Account",
+      "action": "Register",
+      "registering": "Registering...",
+      "failed": "Failed to signup",
+      "firstName": "First Name",
+      "firstNamePlaceholder": "Enter your first name",
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "Enter your last name",
+      "hasAccount": "Already have an account?"
+    },
+    "continueWithGoogle": "Continue with Google",
+    "verify": {
+      "checkEmail": "Check Your Email",
+      "sentLink": "We've sent a verification link to",
+      "openEmail": "Open Email",
+      "resendEmail": "Resend Email",
+      "backToLogin": "Back to Login",
+      "successTitle": "Email verified successfully!",
+      "activated": "Your account has been activated.",
+      "redirecting": "You're all set. Redirecting you to your dashboard.",
+      "goToDashboard": "Go to Dashboard"
+    }
+  },
+  "messages": {
+    "taskCompleted": "Task completed successfully",
+    "taskStatusUpdated": "Task status updated successfully",
+    "permissionDenied": "You do not have permission to perform this action"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "inbox": "Inbox",
+    "myTasks": "My Tasks",
+    "projects": "Projects",
+    "labels": "Labels",
+    "hello": "Hello,",
+    "openSidebar": "Open sidebar",
+    "openNotifications": "Open notifications",
+    "changeLanguage": "Change language",
+    "languages": {
+      "english": "English",
+      "vietnamese": "Vietnamese"
+    },
+    "closeSidebar": "Close sidebar",
+    "logo": "Logo",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "pages": {
+    "forbidden": "You don't have permission to access this page.",
+    "goBackHome": "Go back home"
+  },
+  "member": {
+    "invite": {
+      "title": "Invite Members To The Project",
+      "action": "Invite",
+      "loading": "Inviting...",
+      "remove": "Remove",
+      "success": {
+        "message": "Members invited successfully"
+      },
+      "error": {
+        "message": "Failed to invite members"
+      },
+      "status": {
+        "invite": "Invite",
+        "invited": "Invited",
+        "alreadyMember": "Already Member"
+      },
+      "empty": {
+        "title": "No user available",
+        "description": "Select user you want to invite to this project!"
+      }
+    },
+    "manage": {
+      "title": "Manage Members In Project",
+      "tabs": {
+        "members": "Members",
+        "pending": "Pending"
+      },
+      "search": "Search members...",
+      "memberCount_one": "{{count}} member in this project",
+      "memberCount_other": "{{count}} members in this project",
+      "pendingCount_one": "{{count}} pending invitation",
+      "pendingCount_other": "{{count}} pending invitations",
+      "remove": "Remove",
+      "resend": {
+        "action": "Resend",
+        "success": "Invitation resent successfully"
+      },
+      "revoke": "Revoke",
+      "empty": {
+        "title": "No members",
+        "description": "Invite your teammate to collaborate!"
+      }
+    }
+  },
+  "inbox": {
+    "assignedToYou": "Assigned to you",
+    "filters": {
+      "label": "Filters",
+      "all": "All",
+      "overdue": "Overdue",
+      "dueToday": "Due Today",
+      "highPriority": "High Priority",
+      "inProgress": "In Progress"
+    },
+    "sort": {
+      "smart": "Smart",
+      "nearestDueDate": "Nearest Due Date",
+      "recentlyCreated": "Recently Created"
+    },
+    "complete": {
+      "error": {
+        "title": "Unable to complete task"
+      },
+      "success": {
+        "title": "Complete Task"
+      }
+    }
+  },
+  "myTasks": {
+    "title": "My Tasks",
+    "subtitle": "Track your workload and deadlines",
+    "today": "Today",
+    "taskCount_one": "{{count}} task",
+    "taskCount_other": "{{count}} tasks",
+    "stats": {
+      "overdue_one": "{{count}} overdue",
+      "overdue_other": "{{count}} overdue",
+      "dueToday_one": "{{count}} due today",
+      "dueToday_other": "{{count}} due today"
+    },
+    "empty": {
+      "title": "No tasks scheduled",
+      "description": "You've all caught up!"
+    },
+    "complete": {
+      "success": {
+        "title": "Complete Task",
+        "message": "Task completed successfully"
+      },
+      "error": {
+        "title": "Unable to complete task"
+      }
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "more": "+{{count}} more",
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
+  },
+  "project": {
+    "card": {
+      "completedCount": "{{completed}} / {{total}} completed",
+      "overdueCount": "{{count}} overdue",
+      "myTasks": "My tasks:",
+      "edit": "Edit",
+      "pin": "Pin Project",
+      "unpin": "Unpin Project",
+      "archive": "Archive"
+    },
+    "detail": {
+      "projects": "Projects",
+      "backToProjects": "Back to Projects",
+      "members": "Members",
+      "manageMembers": "Manage members",
+      "manageMembersCount": "Manage members, {{count}} members",
+      "invite": "Invite",
+      "inviteErrorTitle": "Unable to invite members",
+      "inviteSuccessTitle": "Invite Members"
+    },
+    "searchPlaceholder": "Search projects...",
+    "sort": {
+      "label": "Sort",
+      "smart": "Smart",
+      "overdue": "Most Overdue",
+      "myTasks": "Most My Tasks",
+      "newest": "Newest First",
+      "oldest": "Oldest First",
+      "nameAsc": "Name (A → Z)",
+      "nameDesc": "Name (Z → A)"
+    },
+    "filters": {
+      "status": "Status",
+      "ownership": "Ownership",
+      "focus": "Focus",
+      "all": "All",
+      "active": "Active",
+      "completed": "Completed",
+      "owned": "Owned",
+      "joined": "Joined",
+      "assignedToMe": "Assigned to Me",
+      "needsAttention": "Needs Attention",
+      "my_tasks": "Assigned to Me",
+      "overdue": "Needs Attention"
+    },
+    "status": {
+      "onTrack": "On Track",
+      "atRisk": "At Risk",
+      "completed": "Completed",
+      "progress": "Progress"
+    },
+    "empty": {
+      "title": "No projects",
+      "description": "Create your first project to get started."
+    },
+    "create": {
+      "title": "Create Project",
+      "success": {
+        "title": "Create project",
+        "message": "Project created successfully"
+      },
+      "error": {
+        "title": "Unable to create project",
+        "message": "Failed to create project"
+      }
+    },
+    "edit": {
+      "title": "Edit Project",
+      "success": {
+        "title": "Edit project",
+        "message": "Project updated successfully"
+      },
+      "error": {
+        "title": "Unable to update project",
+        "message": "Failed to update project"
+      }
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "Enter project title",
+      "titleRequired": "Title is required",
+      "description": "Description",
+      "descriptionPlaceholder": "Enter project description"
+    },
+    "delete": {
+      "title": "Delete Project",
+      "confirmation": "Are you sure to delete the {{name}} project?",
+      "loading": "Deleting...",
+      "success": {
+        "title": "Project deleted",
+        "message": "Project deleted successfully"
+      },
+      "error": {
+        "title": "Unable to delete project",
+        "message": "Failed to delete project"
+      }
+    },
+    "pin": {
+      "success": {
+        "title": "Pin project",
+        "message": "Project pinned successfully"
+      },
+      "error": {
+        "title": "Unable to pin project",
+        "message": "Failed to pin project"
+      }
+    },
+    "unpin": {
+      "success": {
+        "title": "Unpin project",
+        "message": "Project unpinned successfully"
+      },
+      "error": {
+        "title": "Unable to unpin project",
+        "message": "Failed to unpin project"
+      }
+    }
+  },
+  "comment": {
+    "placeholder": "Write a comment...",
+    "submit": "Comment",
+    "reply": "Reply",
+    "empty": {
+      "title": "No comments",
+      "description": "Add a comment to start the conversation."
+    },
+    "remove": {
+      "title": "Remove Comment",
+      "confirm": "Remove"
+    }
+  },
+  "activity": {
+    "empty": {
+      "title": "No activities",
+      "description": "Changes and updates to this task will appear here."
+    },
+    "taskCreated": "Created This Task",
+    "taskUpdated": "Updated Task Details",
+    "changeStatus": "Change Status:",
+    "changePriority": "Change Priority:",
+    "changeAssignee": "Change Assignee:",
+    "changeDueDate": "Change Due Date:"
+  },
+  "task": {
+    "board": {
+      "sort": {
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "priority": "Priority",
+        "dueDate": "Due Date",
+        "title": "Title",
+        "earliest": "Earliest",
+        "latest": "Latest",
+        "highToLow": "High to Low",
+        "lowToHigh": "Low to High",
+        "aToZ": "A to Z",
+        "zToA": "Z to A"
+      }
+    },
+    "create": {
+      "title": "Create Task",
+      "success": {
+        "title": "Create task",
+        "message": "Task created successfully"
+      },
+      "error": {
+        "title": "Unable to create task",
+        "message": "Failed to create task"
+      }
+    },
+    "move": {
+      "title": "Move Task",
+      "error": "Unable to move task",
+      "success": "Move Task"
+    },
+    "empty": {
+      "title": "No tasks",
+      "description": "You're all caught up!"
+    },
+    "status": {
+      "todo": "Todo",
+      "inProgress": "In Progress",
+      "completed": "Completed"
+    },
+    "date": {
+      "noDueDate": "No Due Date",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "daysLeft": "{{count}}d left",
+      "overdueDays": "Overdue {{count}}d",
+      "daysAgo": "{{count}}d ago"
+    },
+    "detail": {
+      "activity": "Activity",
+      "comments": "Comments",
+      "history": "History",
+      "description": "Description",
+      "noDescription": "No description",
+      "project": "Project",
+      "assignee": "Assignee",
+      "priority": "Priority",
+      "dueDate": "Due Date",
+      "status": "Status",
+      "createdBy": "Created By",
+      "viewTitle": "View Task Detail"
+    },
+    "remove": {
+      "title": "Remove Task",
+      "confirmation": "Are you sure you want to remove the {{name}} task?",
+      "confirm": "Remove",
+      "loading": "Removing...",
+      "success": {
+        "title": "Remove task",
+        "message": "Task removed successfully"
+      },
+      "error": {
+        "title": "Unable to remove task",
+        "message": "Failed to remove task"
+      }
+    },
+    "edit": {
+      "title": "Edit Task",
+      "success": {
+        "title": "Edit task",
+        "message": "Task updated successfully"
+      },
+      "error": {
+        "title": "Unable to update task",
+        "message": "Failed to update task"
+      }
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "Enter task title",
+      "titleRequired": "Title is required",
+      "description": "Description",
+      "descriptionPlaceholder": "Enter task description",
+      "assignee": "Assignee",
+      "assigneePlaceholder": "Select assignee",
+      "priority": "Priority",
+      "priorityPlaceholder": "Select priority",
+      "dueDate": "Due Date:",
+      "dueDatePlaceholder": "Select due date",
+      "dueDateFuture": "Due date must be in the future",
+      "startDate": "Start Date:",
+      "today": "Today"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    }
+  }
+}

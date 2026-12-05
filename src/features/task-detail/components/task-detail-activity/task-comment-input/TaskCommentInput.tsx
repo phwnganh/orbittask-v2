@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAddComment } from "@/features/task-detail/hooks/useAddComment.ts";
 import type { Task } from "@/features/task/types/task.type.ts";
 import type { CommentWithReplies } from "@/features/task-detail/types/comment.type";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskCommentInputProps = {
   task: Task;
@@ -15,6 +16,7 @@ const TaskCommentInput = ({
   replyingTo,
   onReplyComment,
 }: TaskCommentInputProps) => {
+  const {t} = useAppTranslation();
   const [commentInput, setCommentInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const { mutate } = useAddComment();
@@ -69,7 +71,7 @@ const TaskCommentInput = ({
         ref={textareaRef}
         value={commentInput}
         onChange={(e) => setCommentInput(e.target.value)}
-        placeholder={isReplying ? "" : "Write a comment..."}
+        placeholder={isReplying ? "" : t("comment.placeholder")}
         rows={3}
         className={"resize-none"}
       />
@@ -84,7 +86,7 @@ const TaskCommentInput = ({
             fullWidth={false}
             variant={"secondary"}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
         )}
         <Button
@@ -94,7 +96,7 @@ const TaskCommentInput = ({
           className={"w-full sm:w-auto"}
           onClick={handleSubmitComment}
         >
-          {isReplying ? "Reply" : "Comment"}
+          {isReplying ? t("comment.reply") : t("comment.submit")}
         </Button>
       </div>
     </div>

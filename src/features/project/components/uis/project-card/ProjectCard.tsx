@@ -14,15 +14,18 @@ import { PROJECT_DETAILS } from "@/shared/constants/route.constant.ts";
 import Progress from "@/shared/components/Progress.tsx";
 import AvatarGroup from "@/shared/components/avatar/AvatarGroup.tsx";
 import { PROJECT_STATUS } from "@/features/project/utils/project-status.util.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type ProjectCardProps = {
   project: Project;
+  onToast: (action: "pin" | "unpin", variant: "success" | "error") => void;
 };
-const ProjectCard = ({ project }: ProjectCardProps) => {
+const ProjectCard = ({ project, onToast }: ProjectCardProps) => {
   const navigate = useNavigate();
   const handleClickProjectDetail = () => {
     navigate(`${PROJECT_DETAILS}/${project.id}`);
   };
+  const { t } = useAppTranslation();
 
   const totalTasks = project.total_tasks_count ?? 0;
   const completedTasks = project.completed_tasks_count ?? 0;
@@ -47,7 +50,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
               {project.title}
             </h3>
             <Badge size={"sm"} variant={projectStatus.badgeVariant}>
-              {projectStatus.label}
+              {t(projectStatus.label)}
             </Badge>
           </div>
 
@@ -60,12 +63,12 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
         <div className={"shrink-0"} onClick={(e) => e.stopPropagation()}>
           <Dropdown>
-            <DropdownTrigger>
+            <DropdownTrigger<HTMLButtonElement>>
               {(props) => <MenuDotsButton {...props} />}
             </DropdownTrigger>
 
             <DropdownContent>
-              <ProjectCardMenu project={project} />
+              <ProjectCardMenu project={project} onToast={onToast} />
             </DropdownContent>
           </Dropdown>
         </div>
@@ -73,7 +76,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
       <div className={"flex flex-col gap-2 flex-1"}>
         <div className={"flex items-center justify-between"}>
-          <span className={"text-sm text-text-muted"}>Progress</span>
+          <span className={"text-sm text-text-muted"}>
+            {t("project.status.progress")}
+          </span>
 
           <span className={"text-sm font-medium"}>{progress}%</span>
         </div>
@@ -82,19 +87,22 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
       <div className={"flex items-center justify-between text-sm"}>
         <span className={"text-text-muted"}>
-          {completedTasks} / {totalTasks} completed
+          {t("project.card.completedCount", {
+            completed: completedTasks,
+            total: totalTasks,
+          })}
         </span>
 
         {overdueTasks > 0 && (
           <span className={"text-error font-medium"}>
-            {overdueTasks} overdue
+            {t("project.card.overdueCount", { count: overdueTasks })}
           </span>
         )}
       </div>
       <div className={"flex items-center justify-between pt-1"}>
         <AvatarGroup size={"xs"} users={project.members ?? []} max={3} />
         <span className={"text-sm text-text-muted"}>
-          My tasks:{" "}
+          {t("project.card.myTasks")}{" "}
           <span className={"font-medium text-text-primary"}>{myTasks}</span>
         </span>
       </div>

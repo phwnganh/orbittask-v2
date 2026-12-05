@@ -1,8 +1,10 @@
 import EmptyState from "@/shared/components/feedback/EmptyState.tsx";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const ProjectEmpty = () => {
+    const {t} = useAppTranslation();
     return (
-        <EmptyState title={"No projects"} description={"Create your first project to get started."}/>
+        <EmptyState title={t("project.empty.title")} description={t("project.empty.description")}/>
     );
 };
 

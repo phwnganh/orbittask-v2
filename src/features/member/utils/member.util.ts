@@ -1,12 +1,14 @@
-export const getInviteStatusLabel = (inviteStatus: string) => {
+import type { TFunction } from "i18next";
+
+export const getInviteStatusLabel = (inviteStatus: string, t: TFunction) => {
     switch (inviteStatus) {
         case 'none':
         case 'rejected':
-            return 'Invite';
+            return t("member.invite.status.invite");
         case 'pending':
-            return 'Invited';
+            return t("member.invite.status.invited");
         case 'accepted':
-            return 'Already Member';
+            return t("member.invite.status.alreadyMember");
         default:
             return '';
     }

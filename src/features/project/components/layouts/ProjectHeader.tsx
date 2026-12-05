@@ -6,11 +6,13 @@ import InviteUserIcon from "@/assets/icons/invite-user-icon.svg?react";
 import UsersIcon from "@/assets/icons/users-icon.svg?react";
 import ReturnIcon from "@/assets/icons/return-icon.svg?react";
 import type { Project } from "../../types/project.type";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type ProjectHeaderProps = {
   project?: Project;
   members?: Member[];
 };
 const ProjectHeader = ({ project, members }: ProjectHeaderProps) => {
+  const { t } = useAppTranslation();
   const { onOpenInviteMemberModal, onOpenManageMemberModal } = useMemberStore();
 
   return (
@@ -27,15 +29,17 @@ const ProjectHeader = ({ project, members }: ProjectHeaderProps) => {
           className="shrink-0"
         >
           <ReturnIcon className="md:hidden text-text-secondary w-4 h-4 shrink-0" />
-          <span className="md:hidden">Projects</span>
-          <span className="hidden md:inline">Back to Projects</span>
+          <span className="md:hidden">{t("project.detail.projects")}</span>
+          <span className="hidden md:inline">{t("project.detail.backToProjects")}</span>
         </Button>
 
         <section className="flex w-full items-center justify-start md:justify-end gap-2 md:w-auto md:shrink-0">
           <button
             type="button"
             onClick={onOpenManageMemberModal}
-            aria-label={`Manage members${members?.length ? `, ${members.length} members` : ""}`}
+            aria-label={members?.length
+              ? t("project.detail.manageMembersCount", { count: members.length })
+              : t("project.detail.manageMembers")}
             className="md:hidden inline-flex min-h-10 shrink-0 items-center gap-1.5
                  rounded-lg border border-border-primary px-2
                  text-sm font-medium transition-colors
@@ -47,7 +51,7 @@ const ProjectHeader = ({ project, members }: ProjectHeaderProps) => {
               <UsersIcon className="text-text-primary" />
             </div>
 
-            <span>Members</span>
+            <span>{t("project.detail.members")}</span>
             {members && (
               <span className="text-text-secondary">{members.length}</span>
             )}
@@ -74,7 +78,7 @@ const ProjectHeader = ({ project, members }: ProjectHeaderProps) => {
             >
               <InviteUserIcon className={"text-text-primary"} />
             </div>
-            <span>Invite</span>
+            <span>{t("project.detail.invite")}</span>
           </Button>
         </section>
       </header>

@@ -3,6 +3,7 @@ import type { Dispatch, SetStateAction } from "react";
 import TaskBadge from "@/features/my-tasks/components/uis/task-badge/TaskBadge.tsx";
 import type { MyTask } from "@/features/my-tasks/types/my-task.type.ts";
 import { getPriorityDotClass } from "@/features/my-tasks/utils/priority-dot-color.util";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type CalendarDayProps = {
   day: Date;
   currentMonth: Date;
@@ -17,6 +18,7 @@ const CalendarDay = ({
   setSelectedDate,
   myTasks,
 }: CalendarDayProps) => {
+  const {t} = useAppTranslation();
   const tasks = myTasks?.filter(
     (task) =>
       task.status !== "completed" && isSameDay(new Date(task.due_date), day),
@@ -54,7 +56,7 @@ const CalendarDay = ({
 
         {tasks && tasks.length > 2 && (
           <p className={"shrink-0 truncate text-xs text-text-muted"}>
-            +{tasks.length - 2} more
+            {t("myTasks.more", {count: tasks.length - 2})}
           </p>
         )}
       </div>

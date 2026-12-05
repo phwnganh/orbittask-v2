@@ -1,5 +1,6 @@
 import {differenceInCalendarDays, format, isToday, startOfDay} from "date-fns";
 import {isYesterday} from "date-fns/isYesterday";
+import i18n from "@/shared/libs/i18n/i18n";
 
 type DateStatus = {
     variant: "default" | "error" | "success" | "warning" | "info";
@@ -10,7 +11,7 @@ export const getDueDateStatus = (dueDate?: string, completed?: boolean): DateSta
     if(!dueDate){
         return {
             variant: "default",
-            label: "No Due Date",
+            label: i18n.t("task.date.noDueDate"),
             fullDate: ""
         };
     }
@@ -30,7 +31,7 @@ export const getDueDateStatus = (dueDate?: string, completed?: boolean): DateSta
     if(isToday(target)){
         return {
             variant: "warning",
-            label: "Today",
+            label: i18n.t("task.date.today"),
             fullDate: fullDate,
         }
     }
@@ -39,20 +40,20 @@ export const getDueDateStatus = (dueDate?: string, completed?: boolean): DateSta
         if (diffDays === 1) {
             return {
                 variant: "warning",
-                label: "Tomorrow",
+                label: i18n.t("task.date.tomorrow"),
                 fullDate: fullDate,
             };
         }
         return {
             variant: "warning",
-            label: `${diffDays}d left`,
+            label: i18n.t("task.date.daysLeft", {count: diffDays}),
             fullDate: fullDate,
         };
     }
 
     return {
         variant: "error",
-        label: `Overdue ${Math.abs(diffDays)}d`,
+        label: i18n.t("task.date.overdueDays", {count: Math.abs(diffDays)}),
         fullDate: fullDate,
     };
 }
@@ -61,7 +62,7 @@ export const getStartDateStatus = (startDate?: string): DateStatus => {
     if(!startDate){
         return {
             variant: "default",
-            label: "Today",
+            label: i18n.t("task.date.today"),
             fullDate: ""
         }
     }
@@ -74,7 +75,7 @@ export const getStartDateStatus = (startDate?: string): DateStatus => {
     if(isToday(target)){
         return {
             variant: "info",
-            label: "Today",
+            label: i18n.t("task.date.today"),
             fullDate
         }
     }
@@ -82,7 +83,7 @@ export const getStartDateStatus = (startDate?: string): DateStatus => {
     if(isYesterday(target)){
         return {
             variant: "default",
-            label: "Yesterday",
+            label: i18n.t("task.date.yesterday"),
             fullDate
         }
     }
@@ -90,7 +91,7 @@ export const getStartDateStatus = (startDate?: string): DateStatus => {
     if(diffDays > 1 && diffDays <= 7){
         return {
             variant: "default",
-            label: `${diffDays}d ago`,
+            label: i18n.t("task.date.daysAgo", {count: diffDays}),
             fullDate
         }
     }
@@ -100,7 +101,7 @@ export const getStartDateStatus = (startDate?: string): DateStatus => {
         if(futureDays === 1){
             return {
                 variant: "info",
-                label: "Tomorrow",
+                label: i18n.t("task.date.tomorrow"),
                 fullDate
             }
         }

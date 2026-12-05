@@ -2,16 +2,18 @@ import Input from "@/shared/components/inputs/Input.tsx";
 import SearchIcon from '@/assets/icons/search-icon.svg?react'
 import type {ChangeEvent, InputHTMLAttributes, ReactNode} from "react";
 import Button from "@/shared/components/button/Button.tsx";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type SearchSelectInputProps = {
     keyword: string;
     onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-    placeholder: string;
+    placeholder?: string;
     selectedContent?: ReactNode;
     onClearSelected?: () => void;
     onContentClick?: () => void;
 } & InputHTMLAttributes<HTMLInputElement>
 const BaseSelectInput = ({keyword, onChange, placeholder, selectedContent, onClearSelected, onContentClick, ...props}: SearchSelectInputProps) => {
+    const {t} = useAppTranslation();
     const hasSelected = !!selectedContent;
     return (
         <div className={"relative w-full group"}>
@@ -27,7 +29,7 @@ const BaseSelectInput = ({keyword, onChange, placeholder, selectedContent, onCle
                         e.stopPropagation()
                         onClearSelected?.()
                         onContentClick?.()
-                    }}>Change</Button>
+                    }}>{t("common.change")}</Button>
                 </div>
             )}
             {!hasSelected && (

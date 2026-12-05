@@ -3,8 +3,13 @@ import type { Inbox } from "@/features/inbox/types/inbox.type.ts";
 import InboxCardSkeleton from "@/features/inbox/components/uis/inbox-card/InboxCardSkeleton.tsx";
 import TaskEmpty from "@/features/task/components/uis/states/TaskEmpty.tsx";
 import { useCompleteTask } from "@/features/my-tasks/hooks/useCompleteTask";
-import { useState } from "react";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
 import Toast from "@/shared/components/feedback/Toast";
+import {
+  resolveErrorMessageKey,
+  resolveSuccessMessageKey,
+} from "@/shared/constants/message.constant.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type InboxCardsSectionProps = {
   inboxes: Inbox[];
@@ -12,10 +17,8 @@ type InboxCardsSectionProps = {
 };
 const InboxCardsSection = ({ inboxes, isLoading }: InboxCardsSectionProps) => {
   const { mutate } = useCompleteTask();
-  const [message, setMessage] = useState({
-    errorMessage: "",
-    successMessage: "",
-  });
+  const [message, setMessage] = useMessage();
+  const { t } = useAppTranslation();
 
   const handleCompleteTask = (task: Inbox) => {
     setMessage({ errorMessage: "", successMessage: "" });
@@ -26,10 +29,16 @@ const InboxCardsSection = ({ inboxes, isLoading }: InboxCardsSectionProps) => {
       },
       {
         onSuccess: (data) => {
-          setMessage({ errorMessage: "", successMessage: data.message });
+          setMessage({
+            errorMessage: "",
+            successMessage: resolveSuccessMessageKey(data.message),
+          });
         },
         onError: (error) => {
-          setMessage({ errorMessage: error.message, successMessage: "" });
+          setMessage({
+            errorMessage: resolveErrorMessageKey(error.message),
+            successMessage: "",
+          });
         },
       },
     );
@@ -64,8 +73,8 @@ const InboxCardsSection = ({ inboxes, isLoading }: InboxCardsSectionProps) => {
       {message.errorMessage && (
         <Toast
           variant="error"
-          title="Unable to complete task"
-          message={message.errorMessage}
+          title={t("inbox.complete.error.title")}
+          message={t(message.errorMessage)}
           onClose={() =>
             setMessage((current) => ({ ...current, errorMessage: "" }))
           }
@@ -74,8 +83,8 @@ const InboxCardsSection = ({ inboxes, isLoading }: InboxCardsSectionProps) => {
       {message.successMessage && (
         <Toast
           variant="success"
-          title="Complete Task"
-          message={message.successMessage}
+          title={t("inbox.complete.success.title")}
+          message={t(message.successMessage)}
           onClose={() =>
             setMessage((current) => ({ ...current, successMessage: "" }))
           }

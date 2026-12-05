@@ -48,7 +48,7 @@ const TaskCard = ({task, isDragOverlay = false}: TaskCardProps) => {
                         </div>
                     </div>
                     <Dropdown>
-                        <DropdownTrigger>
+                        <DropdownTrigger<HTMLButtonElement>>
                             {(props) => <MenuDotsButton {...props}/>}
                         </DropdownTrigger>
                         <DropdownContent>

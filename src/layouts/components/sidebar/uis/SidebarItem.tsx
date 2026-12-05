@@ -1,11 +1,13 @@
 import type { Sidebar } from "@/layouts/types/sidebar.type.ts";
 import { useSidebarStore } from "@/layouts/stores/sidebar.store.ts";
 import { NavLink } from "react-router-dom";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type SidebarItemProps = {
   item: Sidebar;
 };
 const SidebarItem = ({ item }: SidebarItemProps) => {
+  const {t} = useAppTranslation();
   const Icon = item.icon;
   const { desktopCollapsed } = useSidebarStore();
   return (
@@ -22,7 +24,7 @@ const SidebarItem = ({ item }: SidebarItemProps) => {
           id={item.key}
         className={`text-sm font-medium whitespace-nowrap transition-all duration-200 ${desktopCollapsed ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-auto"}`}
       >
-        {item.label}
+        {item.label.startsWith("navigation.") ? t(item.label) : item.label}
       </span>
     </NavLink>
   );

@@ -1,0 +1,452 @@
+{
+  "common": {
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "save": "Lưu",
+    "saving": "Đang lưu...",
+    "confirm": "Xác nhận",
+    "confirmDelete": "Bạn có chắc chắn muốn xóa {{type}} {{name}} không?",
+    "or": "HOẶC",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "edit": "Chỉnh sửa",
+    "clearAll": "Xóa tất cả",
+    "change": "Thay đổi",
+    "close": "Đóng",
+    "types": {
+      "project": "dự án",
+      "task": "công việc",
+      "comment": "bình luận"
+    }
+  },
+  "auth": {
+    "login": {
+      "invalidCredentials": "Email hoặc mật khẩu không hợp lệ",
+      "emailNotConfirmed": "Vui lòng xác minh email trước khi đăng nhập",
+      "tooManyAttempts": "Quá nhiều lần thử. Vui lòng thử lại sau",
+      "somethingWentWrong": "Đã xảy ra lỗi",
+      "loginFailed": "Đăng nhập thất bại. Vui lòng thử lại",
+      "title": "Đăng nhập tài khoản",
+      "subtitle": "Chào mừng trở lại! Vui lòng nhập thông tin đăng nhập!",
+      "email": "Email",
+      "emailPlaceholder": "Nhập email của bạn",
+      "password": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "forgotPassword": "Quên mật khẩu?",
+      "loggingIn": "Đang đăng nhập...",
+      "action": "Đăng nhập",
+      "failed": "Đăng nhập thất bại",
+      "noAccount": "Chưa có tài khoản?"
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "action": "Đăng ký",
+      "registering": "Đang đăng ký...",
+      "failed": "Đăng ký thất bại",
+      "firstName": "Tên",
+      "firstNamePlaceholder": "Nhập tên của bạn",
+      "lastName": "Họ",
+      "lastNamePlaceholder": "Nhập họ của bạn",
+      "hasAccount": "Đã có tài khoản?"
+    },
+    "continueWithGoogle": "Tiếp tục với Google",
+    "verify": {
+      "checkEmail": "Kiểm tra email",
+      "sentLink": "Chúng tôi đã gửi liên kết xác minh đến",
+      "openEmail": "Mở email",
+      "resendEmail": "Gửi lại email",
+      "backToLogin": "Quay lại đăng nhập",
+      "successTitle": "Xác minh email thành công!",
+      "activated": "Tài khoản của bạn đã được kích hoạt.",
+      "redirecting": "Mọi thứ đã sẵn sàng. Đang chuyển hướng đến bảng điều khiển.",
+      "goToDashboard": "Đi tới bảng điều khiển"
+    }
+  },
+  "messages": {
+    "taskCompleted": "Hoàn thành công việc thành công",
+    "taskStatusUpdated": "Cập nhật trạng thái công việc thành công",
+    "permissionDenied": "Bạn không có quyền thực hiện thao tác này"
+  },
+  "navigation": {
+    "dashboard": "Bảng điều khiển",
+    "inbox": "Hộp thư",
+    "myTasks": "Công việc của tôi",
+    "projects": "Dự án",
+    "labels": "Nhãn",
+    "hello": "Xin chào,",
+    "openSidebar": "Mở thanh bên",
+    "openNotifications": "Mở thông báo",
+    "changeLanguage": "Đổi ngôn ngữ",
+    "languages": {
+      "english": "Tiếng Anh",
+      "vietnamese": "Tiếng Việt"
+    },
+    "closeSidebar": "Đóng thanh bên",
+    "logo": "Logo",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất"
+  },
+  "pages": {
+    "forbidden": "Bạn không có quyền truy cập trang này.",
+    "goBackHome": "Quay về trang chủ"
+  },
+  "member": {
+    "invite": {
+      "title": "Mời thành viên vào dự án",
+      "action": "Mời",
+      "loading": "Đang mời...",
+      "remove": "Xóa",
+      "success": {
+        "message": "Mời thành viên thành công"
+      },
+      "error": {
+        "message": "Mời thành viên thất bại"
+      },
+      "status": {
+        "invite": "Mời",
+        "invited": "Đã mời",
+        "alreadyMember": "Đã là thành viên"
+      },
+      "empty": {
+        "title": "Không có người dùng",
+        "description": "Chọn người dùng bạn muốn mời vào dự án!"
+      }
+    },
+    "manage": {
+      "title": "Quản lý thành viên trong dự án",
+      "tabs": {
+        "members": "Thành viên",
+        "pending": "Đang chờ"
+      },
+      "search": "Tìm kiếm thành viên...",
+      "memberCount": "{{count}} thành viên trong dự án",
+      "pendingCount": "{{count}} lời mời đang chờ",
+      "remove": "Xóa",
+      "resend": {
+        "action": "Gửi lại",
+        "success": "Gửi lại lời mời thành công"
+      },
+      "revoke": "Thu hồi",
+      "empty": {
+        "title": "Không có thành viên",
+        "description": "Mời đồng đội của bạn để cùng cộng tác!"
+      }
+    }
+  },
+  "inbox": {
+    "assignedToYou": "Giao cho bạn",
+    "filters": {
+      "label": "Bộ lọc",
+      "all": "Tất cả",
+      "overdue": "Quá hạn",
+      "dueToday": "Đến hạn hôm nay",
+      "highPriority": "Ưu tiên cao",
+      "inProgress": "Đang thực hiện"
+    },
+    "sort": {
+      "smart": "Thông minh",
+      "nearestDueDate": "Ngày hết hạn gần nhất",
+      "recentlyCreated": "Mới tạo gần đây"
+    },
+    "complete": {
+      "error": {
+        "title": "Không thể hoàn thành công việc"
+      },
+      "success": {
+        "title": "Hoàn thành công việc"
+      }
+    }
+  },
+  "myTasks": {
+    "title": "Công việc của tôi",
+    "subtitle": "Theo dõi khối lượng công việc và thời hạn",
+    "today": "Hôm nay",
+    "taskCount": "{{count}} công việc",
+    "stats": {
+      "overdue": "{{count}} công việc quá hạn",
+      "dueToday": "{{count}} công việc đến hạn hôm nay"
+    },
+    "empty": {
+      "title": "Không có công việc nào",
+      "description": "Bạn đã hoàn thành tất cả!"
+    },
+    "complete": {
+      "success": {
+        "title": "Hoàn thành công việc",
+        "message": "Hoàn thành công việc thành công"
+      },
+      "error": {
+        "title": "Không thể hoàn thành công việc"
+      }
+    },
+    "priority": {
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao"
+    },
+    "more": "+{{count}} nữa",
+    "weekdays": {
+      "mon": "T2",
+      "tue": "T3",
+      "wed": "T4",
+      "thu": "T5",
+      "fri": "T6",
+      "sat": "T7",
+      "sun": "CN"
+    }
+  },
+  "project": {
+    "card": {
+      "completedCount": "{{completed}} / {{total}} hoàn thành",
+      "overdueCount": "{{count}} quá hạn",
+      "myTasks": "Công việc của tôi:",
+      "edit": "Chỉnh sửa",
+      "pin": "Ghim dự án",
+      "unpin": "Bỏ ghim dự án",
+      "archive": "Lưu trữ"
+    },
+    "detail": {
+      "projects": "Dự án",
+      "backToProjects": "Quay lại danh sách dự án",
+      "members": "Thành viên",
+      "manageMembers": "Quản lý thành viên",
+      "manageMembersCount": "Quản lý thành viên, {{count}} thành viên",
+      "invite": "Mời",
+      "inviteErrorTitle": "Không thể mời thành viên",
+      "inviteSuccessTitle": "Mời thành viên"
+    },
+    "searchPlaceholder": "Tìm kiếm dự án...",
+    "sort": {
+      "label": "Sắp xếp",
+      "smart": "Thông minh",
+      "overdue": "Quá hạn nhiều nhất",
+      "myTasks": "Nhiều công việc của tôi nhất",
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "nameAsc": "Tên (A → Z)",
+      "nameDesc": "Tên (Z → A)"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "ownership": "Quyền sở hữu",
+      "focus": "Tiêu điểm",
+      "all": "Tất cả",
+      "active": "Đang hoạt động",
+      "completed": "Hoàn thành",
+      "owned": "Do tôi sở hữu",
+      "joined": "Đã tham gia",
+      "assignedToMe": "Giao cho tôi",
+      "needsAttention": "Cần chú ý",
+      "my_tasks": "Giao cho tôi",
+      "overdue": "Cần chú ý"
+    },
+    "status": {
+      "onTrack": "Đúng tiến độ",
+      "atRisk": "Có rủi ro",
+      "completed": "Hoàn thành",
+      "progress": "Tiến độ"
+    },
+    "empty": {
+      "title": "Không có dự án",
+      "description": "Tạo dự án đầu tiên để bắt đầu."
+    },
+    "create": {
+      "title": "Tạo dự án",
+      "success": {
+        "title": "Tạo dự án",
+        "message": "Tạo dự án thành công"
+      },
+      "error": {
+        "title": "Không thể tạo dự án",
+        "message": "Tạo dự án thất bại"
+      }
+    },
+    "edit": {
+      "title": "Chỉnh sửa dự án",
+      "success": {
+        "title": "Chỉnh sửa dự án",
+        "message": "Cập nhật dự án thành công"
+      },
+      "error": {
+        "title": "Không thể cập nhật dự án",
+        "message": "Cập nhật dự án thất bại"
+      }
+    },
+    "form": {
+      "title": "Tiêu đề",
+      "titlePlaceholder": "Nhập tiêu đề dự án",
+      "titleRequired": "Tiêu đề là bắt buộc",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Nhập mô tả dự án"
+    },
+    "delete": {
+      "title": "Xóa dự án",
+      "confirmation": "Bạn có chắc chắn muốn xóa dự án {{name}} không?",
+      "loading": "Đang xóa...",
+      "success": {
+        "title": "Đã xóa dự án",
+        "message": "Xóa dự án thành công"
+      },
+      "error": {
+        "title": "Không thể xóa dự án",
+        "message": "Xóa dự án thất bại"
+      }
+    },
+    "pin": {
+      "success": {
+        "title": "Ghim dự án",
+        "message": "Ghim dự án thành công"
+      },
+      "error": {
+        "title": "Không thể ghim dự án",
+        "message": "Ghim dự án thất bại"
+      }
+    },
+    "unpin": {
+      "success": {
+        "title": "Bỏ ghim dự án",
+        "message": "Bỏ ghim dự án thành công"
+      },
+      "error": {
+        "title": "Không thể bỏ ghim dự án",
+        "message": "Bỏ ghim dự án thất bại"
+      }
+    }
+  },
+      "comment": {
+        "placeholder": "Viết bình luận...",
+        "submit": "Bình luận",
+        "reply": "Trả lời",
+        "empty": {
+          "title": "Không có bình luận",
+          "description": "Thêm bình luận để bắt đầu cuộc trò chuyện."
+        },
+        "remove": {
+          "title": "Xóa bình luận",
+          "confirm": "Xóa"
+        }
+      },
+      "activity": {
+        "empty": {
+          "title": "Không có hoạt động",
+          "description": "Các thay đổi và cập nhật của công việc sẽ xuất hiện ở đây."
+        },
+        "taskCreated": "Đã tạo công việc",
+        "taskUpdated": "Đã cập nhật thông tin công việc",
+        "changeStatus": "Thay đổi trạng thái:",
+        "changePriority": "Thay đổi ưu tiên:",
+        "changeAssignee": "Thay đổi người phụ trách:",
+        "changeDueDate": "Thay đổi ngày hết hạn:"
+      },
+        "task": {
+        "board": {
+          "sort": {
+            "newest": "Mới nhất",
+            "oldest": "Cũ nhất",
+            "priority": "Ưu tiên",
+            "dueDate": "Ngày hết hạn",
+            "title": "Tiêu đề",
+            "earliest": "Sớm nhất",
+            "latest": "Muộn nhất",
+            "highToLow": "Cao đến thấp",
+            "lowToHigh": "Thấp đến cao",
+            "aToZ": "A đến Z",
+            "zToA": "Z đến A"
+          }
+        },
+        "create": {
+          "title": "Tạo công việc",
+          "success": {
+            "title": "Tạo công việc",
+            "message": "Tạo công việc thành công"
+          },
+          "error": {
+            "title": "Không thể tạo công việc",
+            "message": "Tạo công việc thất bại"
+          }
+        },
+        "move": {
+          "title": "Di chuyển công việc",
+          "error": "Không thể di chuyển công việc",
+          "success": "Di chuyển công việc"
+        },
+        "empty": {
+          "title": "Không có công việc",
+          "description": "Bạn đã hoàn thành tất cả!"
+        },
+        "status": {
+          "todo": "Chờ xử lý",
+          "inProgress": "Đang thực hiện",
+          "completed": "Hoàn thành"
+        },
+        "date": {
+          "noDueDate": "Không có ngày hết hạn",
+          "today": "Hôm nay",
+          "tomorrow": "Ngày mai",
+          "yesterday": "Hôm qua",
+          "daysLeft": "Còn {{count}} ngày",
+          "overdueDays": "Quá hạn {{count}} ngày",
+          "daysAgo": "{{count}} ngày trước"
+        },
+        "detail": {
+          "activity": "Hoạt động",
+          "comments": "Bình luận",
+          "history": "Lịch sử",
+          "description": "Mô tả",
+          "noDescription": "Không có mô tả",
+          "project": "Dự án",
+          "assignee": "Người phụ trách",
+          "priority": "Ưu tiên",
+          "dueDate": "Ngày hết hạn",
+          "status": "Trạng thái",
+          "createdBy": "Người tạo",
+          "viewTitle": "Xem chi tiết công việc"
+        },
+        "remove": {
+          "title": "Xóa công việc",
+          "confirmation": "Bạn có chắc chắn muốn xóa công việc {{name}} không?",
+          "confirm": "Xóa",
+          "loading": "Đang xóa...",
+          "success": {
+            "title": "Xóa công việc",
+            "message": "Xóa công việc thành công"
+          },
+          "error": {
+            "title": "Không thể xóa công việc",
+            "message": "Xóa công việc thất bại"
+          }
+        },
+        "edit": {
+          "title": "Chỉnh sửa công việc",
+          "success": {
+            "title": "Chỉnh sửa công việc",
+            "message": "Cập nhật công việc thành công"
+          },
+          "error": {
+            "title": "Không thể cập nhật công việc",
+            "message": "Cập nhật công việc thất bại"
+          }
+        },
+        "form": {
+          "title": "Tiêu đề",
+          "titlePlaceholder": "Nhập tiêu đề công việc",
+          "titleRequired": "Tiêu đề là bắt buộc",
+          "description": "Mô tả",
+          "descriptionPlaceholder": "Nhập mô tả công việc",
+          "assignee": "Người phụ trách",
+          "assigneePlaceholder": "Chọn người phụ trách",
+          "priority": "Ưu tiên",
+          "priorityPlaceholder": "Chọn mức ưu tiên",
+          "dueDate": "Ngày hết hạn:",
+          "dueDatePlaceholder": "Chọn ngày hết hạn",
+          "dueDateFuture": "Ngày hết hạn phải ở tương lai",
+          "startDate": "Ngày bắt đầu:",
+          "today": "Hôm nay"
+        },
+        "priority": {
+          "low": "Thấp",
+          "medium": "Trung bình",
+          "high": "Cao"
+        }
+      }
+}

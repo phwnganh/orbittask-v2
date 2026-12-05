@@ -2,29 +2,29 @@ import {create} from "zustand";
 import {persist} from "zustand/middleware";
 
 type SidebarState = {
-    desktopCollapsed: boolean;
+  desktopCollapsed: boolean;
 
-    isMobileOpen: boolean;
-    toggleDesktop: () => void;
+  isMobileOpen: boolean;
+  toggleDesktop: () => void;
 
-    openMobile: () => void;
-    closeMobile: () => void;
+  openMobile: () => void;
+  closeMobile: () => void;
 }
 
 export const useSidebarStore = create<SidebarState>()(persist(set => ({
-    desktopCollapsed: false,
-    isMobileOpen: false,
-    toggleDesktop: () =>
+      desktopCollapsed: false,
+      isMobileOpen: false,
+      toggleDesktop: () =>
         set((state) => ({
             desktopCollapsed: !state.desktopCollapsed
         })),
-    openMobile: () =>
+      openMobile: () =>
         set((state) => ({
             isMobileOpen: !state.isMobileOpen
         })),
 
-    closeMobile: () => set({ isMobileOpen: false }),
+      closeMobile: () => set({ isMobileOpen: false }),
 }), {
-    name: "sidebar-storage",
+      name: "sidebar-storage",
     partialize: (state) => ({desktopCollapsed: state.desktopCollapsed})
 }))

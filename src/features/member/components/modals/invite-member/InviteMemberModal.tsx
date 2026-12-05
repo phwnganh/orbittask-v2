@@ -10,17 +10,23 @@ import UserEmpty from "@/features/member/components/uis/states/UserEmpty.tsx";
 import type { MemberResponse } from "@/features/member/types/member.type.ts";
 import type { Profile } from "@/features/auth/types/auth.type.ts";
 import { getUserDisplayName } from "@/features/task-detail/utils/task-activity-user-display.util";
+import type { MessageState } from "@/shared/hooks/useMessage";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type InviteMemberModalProps = {
   projectId: string;
   users?: MemberResponse[];
   me?: Profile | null;
+  onMessage: (message: MessageState) => void;
+  message: MessageState;
 };
 const InviteMemberModal = ({
   projectId,
   users,
   me,
+  onMessage,
 }: InviteMemberModalProps) => {
+  const { t } = useAppTranslation();
   const {
     keyword,
     selectedUsers,
@@ -32,8 +38,8 @@ const InviteMemberModal = ({
     clearSelectedUsers,
   } = useMemberStore();
   const { mutate, isPending } = useInviteMember();
-
   const handleInviteMembers = () => {
+    onMessage({ errorMessage: "", successMessage: "" });
     mutate(
       {
         project_id: projectId,
@@ -41,8 +47,12 @@ const InviteMemberModal = ({
       },
       {
         onSuccess: () => {
+          onMessage({ errorMessage: "", successMessage: t("member.invite.success.message") });
           clearSelectedUsers();
           onCloseInviteMemberModal();
+        },
+        onError: () => {
+          onMessage({ errorMessage: t("member.invite.error.message"), successMessage: "" });
         },
       },
     );
@@ -56,8 +66,8 @@ const InviteMemberModal = ({
     <BaseModal isOpen={openInviteMember} onClose={handleCloseInviteMemberModal}>
       <BaseModal.Content>
         <BaseModal.Header
-          title={"Invite Members To The Project"}
-          onClose={onCloseInviteMemberModal}
+          title={t("member.invite.title")}
+          onClose={handleCloseInviteMemberModal}
         />
         <BaseModal.Body className={"max-h-80"}>
           <SearchSelect
@@ -92,7 +102,7 @@ const InviteMemberModal = ({
                   <p
                     className={`text-sm font-medium ${user.invite_status === "accepted" ? "text-success" : user.invite_status === "pending" ? "text-warning" : "text-text-muted group-hover:text-text-primary"}`}
                   >
-                    {getInviteStatusLabel(user.invite_status)}
+                    {getInviteStatusLabel(user.invite_status, t)}
                   </p>
                 </div>
               </div>
@@ -112,7 +122,7 @@ const InviteMemberModal = ({
                       size={"md"}
                       onClick={() => removeSelectUsers(user.user_id)}
                     >
-                      Remove
+                      {t("member.invite.remove")}
                     </Button>
                   )}
                 />
@@ -130,7 +140,7 @@ const InviteMemberModal = ({
             fullWidth={false}
             onClick={handleCloseInviteMemberModal}
           >
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             type={"button"}
@@ -138,7 +148,7 @@ const InviteMemberModal = ({
             onClick={handleInviteMembers}
             disabled={selectedUsers.length === 0 || isPending}
           >
-            {isPending ? "Inviting..." : "Invite"}
+            {isPending ? t("member.invite.loading") : t("member.invite.action")}
           </Button>
         </BaseModal.Footer>
       </BaseModal.Content>

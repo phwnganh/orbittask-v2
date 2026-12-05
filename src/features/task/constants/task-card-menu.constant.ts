@@ -2,15 +2,15 @@ import type {TaskCardMenuItem} from "@/features/task/types/task-card-menu-item.t
 
 export const TASK_CARD_MENU: {label: string; value: TaskCardMenuItem}[] = [
     {
-        label: "Edit",
+        label: "common.edit",
         value: "edit"
     },
     {
-        label: "Move Task",
+        label: "task.move.title",
         value: "move"
     },
     {
-        label: "Remove",
+        label: "task.remove.confirm",
         value: "remove"
     }
 ]

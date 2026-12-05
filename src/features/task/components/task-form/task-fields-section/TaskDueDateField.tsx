@@ -7,23 +7,25 @@ import Dropdown from "@/shared/components/dropdown/Dropdown.tsx";
 import DropdownTrigger from "@/shared/components/dropdown/DropdownTrigger.tsx";
 import DropdownContent from "@/shared/components/dropdown/DropdownContent.tsx";
 import {useState} from "react";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskDueDateFieldProps<T extends FieldValues> = {
     control: Control<T>;
     errors: FieldErrors<T>;
 }
 const TaskDueDateField = <T extends FieldValues>({control, errors}: TaskDueDateFieldProps<T>) => {
+    const {t, i18n} = useAppTranslation();
     const [open, setOpen] = useState(false);
     return (
         <div className={"flex flex-col gap-1.5"}>
             <div className={"flex items-center gap-5"}>
-                <label className={"text-sm text-secondary font-medium"}>Due Date:</label>
+                <label className={"text-sm text-secondary font-medium"}>{t("task.form.dueDate")}</label>
                 <Controller control={control} render={({field}) => {
-                    const displayDate = field.value ? isToday(field.value) ? "Today" : format(field.value, "MMM dd, yyyy") : "Select due date";
+                    const displayDate = field.value ? isToday(field.value) ? t("task.form.today") : format(field.value, i18n.resolvedLanguage === "vi" ? "dd/MM/yyyy" : "MMM dd, yyyy") : t("task.form.dueDatePlaceholder");
 
                     return (
                         <Dropdown placement={"top-start"} open={open} onOpenChange={setOpen}>
-                            <DropdownTrigger>
+                            <DropdownTrigger<HTMLButtonElement>>
                                 {(props) => (
                                     <Button type={"button"} fullWidth={false} variant={"ghost"} {...props}
                                     >
@@ -47,7 +49,7 @@ const TaskDueDateField = <T extends FieldValues>({control, errors}: TaskDueDateF
             </div>
             {errors.due_date && (
                 <span className={"text-xs text-error"}>
-                    {String(errors.due_date.message)}
+                    {String(errors.due_date.message).startsWith("task.") ? t(String(errors.due_date.message)) : String(errors.due_date.message)}
                 </span>
             )}
         </div>

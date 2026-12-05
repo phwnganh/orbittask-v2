@@ -5,12 +5,14 @@ import { getDueDateStatus } from "@/features/task/utils/task-date.util.ts";
 import { getTaskStatusHeader } from "@/features/task-board/utils/task-board.util.ts";
 import { getUserDisplayName } from "../../utils/task-activity-user-display.util";
 import type { Profile } from "@/features/auth/types/auth.type";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type TaskDetailContentProps = {
   task: Task;
   me?: Profile | null;
 };
 const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
+  const {t} = useAppTranslation();
   const dueDateStatus = getDueDateStatus(
     task.due_date,
     task.status === "completed",
@@ -21,24 +23,24 @@ const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
         <h4
           className={"text-xs font-semibold text-text-secondary tracking-wide"}
         >
-          Description
+          {t("task.detail.description")}
         </h4>
         <p
           className={`text-sm mt-2 ${task.description ? "" : "text-text-secondary italic"}`}
         >
-          {task.description || "No description"}
+          {task.description || t("task.detail.noDescription")}
         </p>
       </div>
 
       <div className={"space-y-3"}>
         <div className="grid grid-cols-[100px_minmax(0,1fr)] gap-3 text-sm">
           <span className="text-xs font-medium text-text-secondary">
-            Project
+            {t("task.detail.project")}
           </span>
           <span className="text-sm">{task.project_name}</span>
 
           <span className="text-xs font-medium text-text-secondary">
-            Assignee
+            {t("task.detail.assignee")}
           </span>
           <span className="text-sm">
             {getUserDisplayName(
@@ -52,7 +54,7 @@ const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
           </span>
 
           <span className="text-xs capitalize font-medium text-text-secondary">
-            Priority
+            {t("task.detail.priority")}
           </span>
           <div>
             <Badge
@@ -60,12 +62,12 @@ const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
               className={"w-fit capitalize"}
               size={"sm"}
             >
-              {task.priority}
+              {t(`task.priority.${task.priority}`)}
             </Badge>
           </div>
 
           <span className="text-xs font-medium text-text-secondary">
-            Due Date
+            {t("task.detail.dueDate")}
           </span>
           <div>
             <Badge
@@ -78,7 +80,7 @@ const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
           </div>
 
           <span className="text-xs font-medium text-text-secondary">
-            Status
+            {t("task.detail.status")}
           </span>
           <div>
             <Badge variant={"info"} className={"w-fit"} size={"sm"}>
@@ -87,7 +89,7 @@ const TaskDetailInfo = ({ task, me }: TaskDetailContentProps) => {
           </div>
 
           <span className="text-xs font-medium text-text-secondary">
-            Created By
+            {t("task.detail.createdBy")}
           </span>
           <span className="text-sm">
             {getUserDisplayName(

@@ -3,8 +3,10 @@ import DropdownItem from "@/shared/components/dropdown/DropdownItem.tsx";
 import { LOGIN } from "@/shared/constants/route.constant";
 import { useNavigate } from "react-router-dom";
 import LoadingSpin from "@/shared/components/LoadingSpin.tsx";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const SidebarDropdownItem = () => {
+  const {t} = useAppTranslation();
   const { mutateAsync: logout, isPending } = useLogout();
   const navigate = useNavigate();
   const handleLogout = async () => {
@@ -21,10 +23,10 @@ const SidebarDropdownItem = () => {
   }
   return (
     <>
-      <DropdownItem>Settings</DropdownItem>
+      <DropdownItem>{t("navigation.settings")}</DropdownItem>
       <div className={"my-1 h-px bg-text-primary/30"} />
       <DropdownItem danger onClick={handleLogout}>
-        Logout
+        {t("navigation.logout")}
       </DropdownItem>
     </>
   );

@@ -7,12 +7,14 @@ import type { Inbox } from "@/features/inbox/types/inbox.type.ts";
 import { getTaskPriorityBadgeVariant } from "@/features/task/utils/task-priority.util.ts";
 import { getDueDateStatus } from "@/features/task/utils/task-date.util.ts";
 import MarkedDotButton from "@/shared/components/button/MarkedDotButton";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type InboxCardProps = {
   inbox: Inbox;
   onComplete: (task: Inbox) => void;
 };
 const InboxCard = ({ inbox, onComplete }: InboxCardProps) => {
+  const {t} = useAppTranslation();
   const dueDateStatus = getDueDateStatus(
     inbox.due_date,
     inbox.status === "completed",
@@ -43,7 +45,7 @@ const InboxCard = ({ inbox, onComplete }: InboxCardProps) => {
                 className={"capitalize"}
                 variant={getTaskPriorityBadgeVariant(inbox.priority)}
               >
-                {inbox.priority}
+                {t(`task.priority.${inbox.priority}`)}
               </Badge>
             </div>
 
@@ -55,7 +57,7 @@ const InboxCard = ({ inbox, onComplete }: InboxCardProps) => {
             >
               <span>{inbox.project_title}</span>
               <span>•</span>
-              <span>Assigned to you</span>
+              <span>{t("inbox.assignedToYou")}</span>
             </div>
 
             {/* description */}
@@ -75,7 +77,7 @@ const InboxCard = ({ inbox, onComplete }: InboxCardProps) => {
         {/* menu */}
         <div className={"shrink-0"}>
           <Dropdown>
-            <DropdownTrigger>
+            <DropdownTrigger<HTMLButtonElement>>
               {(props) => <MenuDotsButton {...props} />}
             </DropdownTrigger>
           </Dropdown>

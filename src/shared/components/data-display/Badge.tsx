@@ -4,7 +4,7 @@ export type BadgeProps = {
     children?: ReactNode;
     count?: number;
     max?: number;
-    variant?: "default" | "error" | "success" | "warning" | "info";
+    variant?: "default" | "error" | "success" | "warning" | "info" | "noti";
     size?: "sm"| "md";
     className?: string;
 } & HTMLAttributes<HTMLSpanElement>
@@ -16,6 +16,7 @@ const Badge = ({children, count, max = 99, variant = "default", size="md", class
     const variants = {
         default: "bg-bg-secondary text-text-primary",
         error: "bg-bg-error text-error border border-border-error",
+        noti: "bg-error text-text-primary",
         success: "bg-bg-success text-success border border-border-success",
         warning: "bg-bg-warning text-warning border border-border-warning",
         info: "bg-bg-info text-text-primary border border-border-info"

@@ -1,11 +1,13 @@
 import ConfirmModal from "@/shared/components/modal/ConfirmModal.tsx";
 import {useRemoveComment} from "@/features/task-detail/hooks/useRemoveComment.ts";
 import {useCommentStore} from "@/features/task-detail/stores/comment.store.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type RemoveCommentModalProps = {
     taskId: string;
 }
 const RemoveCommentModal = ({taskId}: RemoveCommentModalProps) => {
+    const {t} = useAppTranslation();
     const {mutate, isPending} = useRemoveComment()
     const {openRemovingComment, onCloseRemovingComment} = useCommentStore()
     const selectedCommentId = openRemovingComment.selectedCommentId
@@ -29,9 +31,9 @@ const RemoveCommentModal = ({taskId}: RemoveCommentModalProps) => {
             onConfirm={handleRemoveComment}
             onClose={onCloseRemovingComment}
             isOpen={openRemovingComment.isOpen}
-            title={"Remove Comment"}
-            cancelText={"Cancel"}
-            confirmText={"Remove"}
+            title={t("comment.remove.title")}
+            cancelText={t("common.cancel")}
+            confirmText={t("comment.remove.confirm")}
             description={selectedContent}
             isLoading={isPending}
         />

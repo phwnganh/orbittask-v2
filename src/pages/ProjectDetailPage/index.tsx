@@ -13,8 +13,12 @@ import { useMemberFilterStore } from "@/features/member/stores/member-filter.sto
 import { useProfile } from "@/features/profile/hooks/useProfile.ts";
 import { useViewProjectDetail } from "@/features/project/hooks/useViewProjects";
 import ProjectHeaderSkeleton from "@/features/project/components/layouts/ProjectHeaderSkeleton";
+import { useMessage } from "@/shared/hooks/useMessage.ts";
+import Toast from "@/shared/components/feedback/Toast";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 const ProjectDetailPage = () => {
+  const { t } = useAppTranslation();
   const { id } = useParams();
   if (!id) return null;
   const { keyword } = useMemberStore();
@@ -38,25 +42,56 @@ const ProjectDetailPage = () => {
   const { data: project, isLoading: isProjectLoading } =
     useViewProjectDetail(id);
 
+  const [message, setMessage] = useMessage();
   const isLoading = isMembersLoading || isProjectLoading;
 
   return (
-    <div className={"flex flex-col gap-4 h-full min-h-0 overflow-hidden"}>
-      {isLoading ? (
-        <ProjectHeaderSkeleton />
-      ) : (
-        <ProjectHeader project={project} members={members} />
-      )}
+    <>
+      <div className={"flex flex-col gap-4 h-full min-h-0 min-w-0 overflow-hidden"}>
+        {isLoading ? (
+          <ProjectHeaderSkeleton />
+        ) : (
+          <ProjectHeader project={project} members={members} />
+        )}
 
-      <ProjectContent me={me} users={members} projectId={id} />
-      <InviteMemberModal me={me} projectId={id} users={users} />
-      <ManageMemberModal
-        me={me}
-        projectId={id}
-        members={members}
-        pendingUsers={pendingUsers}
-      />
-    </div>
+        <ProjectContent me={me} users={members} projectId={id} />
+        <InviteMemberModal
+          me={me}
+          projectId={id}
+          users={users}
+          onMessage={setMessage}
+          message={message}
+        />
+        <ManageMemberModal
+          me={me}
+          projectId={id}
+          members={members}
+          pendingUsers={pendingUsers}
+          message={message}
+          onMessage={setMessage}
+        />
+      </div>
+      {message.errorMessage && (
+        <Toast
+          variant="error"
+          title={t("project.detail.inviteErrorTitle")}
+          message={message.errorMessage}
+          onClose={() =>
+            setMessage((current) => ({ ...current, errorMessage: "" }))
+          }
+        />
+      )}
+      {message.successMessage && (
+        <Toast
+          variant="success"
+          title={t("project.detail.inviteSuccessTitle")}
+          message={message.successMessage}
+          onClose={() =>
+            setMessage((current) => ({ ...current, successMessage: "" }))
+          }
+        />
+      )}
+    </>
   );
 };
 
