@@ -73,10 +73,14 @@
     "myTasks": "Công việc của tôi",
     "projects": "Dự án",
     "labels": "Nhãn",
-    "hello": "Xin chào",
+    "hello": "Xin chào,",
     "openSidebar": "Mở thanh bên",
     "openNotifications": "Mở thông báo",
     "changeLanguage": "Đổi ngôn ngữ",
+    "languages": {
+      "english": "Tiếng Anh",
+      "vietnamese": "Tiếng Việt"
+    },
     "closeSidebar": "Đóng thanh bên",
     "logo": "Logo",
     "settings": "Cài đặt",

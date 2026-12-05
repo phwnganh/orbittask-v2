@@ -73,10 +73,14 @@
     "myTasks": "My Tasks",
     "projects": "Projects",
     "labels": "Labels",
-    "hello": "Hello",
+    "hello": "Hello,",
     "openSidebar": "Open sidebar",
     "openNotifications": "Open notifications",
     "changeLanguage": "Change language",
+    "languages": {
+      "english": "English",
+      "vietnamese": "Vietnamese"
+    },
     "closeSidebar": "Close sidebar",
     "logo": "Logo",
     "settings": "Settings",
