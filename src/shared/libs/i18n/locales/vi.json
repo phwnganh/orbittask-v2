@@ -13,6 +13,7 @@
     "clearAll": "Xóa tất cả",
     "change": "Thay đổi",
     "close": "Đóng",
+    "me": "Tôi",
     "types": {
       "project": "dự án",
       "task": "công việc",
@@ -161,6 +162,11 @@
     "title": "Công việc của tôi",
     "subtitle": "Theo dõi khối lượng công việc và thời hạn",
     "today": "Hôm nay",
+    "calendar": {
+      "previousMonth": "Tháng trước",
+      "nextMonth": "Tháng sau",
+      "selectedDate": "Ngày {{date}}"
+    },
     "taskCount": "{{count}} công việc",
     "stats": {
       "overdue": "{{count}} công việc quá hạn",

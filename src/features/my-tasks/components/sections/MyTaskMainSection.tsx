@@ -29,8 +29,6 @@ const MyTaskMainSection = ({
   const { data: myTasks } = useGetMyTasks();
   const { data: statistics } = useGetMyTaskStatistics();
 
-  console.log("statistics raw:", statistics);
-
   const calendarDays = useMemo(() => {
     const monthStart = startOfMonth(currentMonth);
     const monthEnd = endOfMonth(currentMonth);

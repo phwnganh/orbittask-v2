@@ -11,8 +11,8 @@ const ToDoTasksHeader = ({selectedDate, selectedDateTasks}: MyToDoTasksHeaderPro
     const {t, i18n} = useAppTranslation();
     const locale = i18n.resolvedLanguage === "vi" ? vi : enUS;
     const displayedDate = i18n.resolvedLanguage === "vi"
-        ? `Ngày ${format(selectedDate, "dd/MM")}`
-        : format(selectedDate, "MMMM d", {locale});
+        ? t("myTasks.calendar.selectedDate", {date: format(selectedDate, "dd/MM")})
+        : t("myTasks.calendar.selectedDate", {date: format(selectedDate, "MMMM d", {locale})});
 
     return (
         <div className={"mb-6"}>
