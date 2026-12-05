@@ -10,7 +10,7 @@ const InboxFiltersSection = () => {
             <div className={"flex flex-wrap items-center gap-4 justify-between"}>
                 <InboxFilters/>
                 <Dropdown>
-                    <DropdownTrigger>
+                    <DropdownTrigger<HTMLButtonElement>>
                         {(props) =>  <InboxSortButton {...props}/>}
                     </DropdownTrigger>
                     <DropdownContent>

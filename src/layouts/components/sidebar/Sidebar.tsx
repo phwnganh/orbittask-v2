@@ -52,7 +52,7 @@ const Sidebar = ({profile}: SidebarProps) => {
         <div className={"p-3 border-t border-border-primary"}>
 
             <Dropdown>
-                <DropdownTrigger>
+                <DropdownTrigger<HTMLDivElement>>
                     {(props) => <SidebarFooter profile={profile} {...props}/>}
 
                 </DropdownTrigger>

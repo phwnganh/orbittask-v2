@@ -18,7 +18,7 @@ const ProjectsFilterSection = () => {
             </div>
 
             <Dropdown>
-                <DropdownTrigger>
+                <DropdownTrigger<HTMLButtonElement>>
                     {(props) =>  <SortButton {...props}/>}
                 </DropdownTrigger>
                 <DropdownContent>

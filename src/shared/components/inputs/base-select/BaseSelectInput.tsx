@@ -7,7 +7,7 @@ import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type SearchSelectInputProps = {
     keyword: string;
     onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-    placeholder: string;
+    placeholder?: string;
     selectedContent?: ReactNode;
     onClearSelected?: () => void;
     onContentClick?: () => void;

@@ -63,7 +63,7 @@ const ProjectCard = ({ project, onToast }: ProjectCardProps) => {
 
         <div className={"shrink-0"} onClick={(e) => e.stopPropagation()}>
           <Dropdown>
-            <DropdownTrigger>
+            <DropdownTrigger<HTMLButtonElement>>
               {(props) => <MenuDotsButton {...props} />}
             </DropdownTrigger>
 

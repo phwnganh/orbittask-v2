@@ -1,15 +1,18 @@
-import HeaderTitle from "@/layouts/components/header/uis/HeaderTitle.tsx";
+import HeaderTitle from "@/layouts/components/header/sections/HeaderTitle";
 import { useSidebarStore } from "@/layouts/stores/sidebar.store.ts";
 import PanelLeftIcon from "@/assets/icons/panel-left-icon.svg?react";
-import HeaderAction from "@/layouts/components/header/uis/HeaderAction.tsx";
-import type {Profile} from "@/features/auth/types/auth.type.ts";
+import HeaderAction from "@/layouts/components/header/sections/HeaderAction";
+import type { Profile } from "@/features/auth/types/auth.type.ts";
 import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 type HeaderProps = {
   profile?: Profile;
-}
-const Header = ({profile}: HeaderProps) => {
-  const {t} = useAppTranslation();
-  const { toggleDesktop, openMobile } = useSidebarStore();
+};
+const Header = ({ profile }: HeaderProps) => {
+  const { t } = useAppTranslation();
+  const {
+    toggleDesktop,
+    openMobile,
+  } = useSidebarStore();
 
   return (
     <header
@@ -33,7 +36,7 @@ const Header = ({profile}: HeaderProps) => {
         >
           <PanelLeftIcon className="w-5 h-5" />
         </button>
-        <HeaderTitle profile={profile}/>
+        <HeaderTitle profile={profile} />
       </div>
       <HeaderAction />
     </header>

@@ -77,7 +77,7 @@ const InboxCard = ({ inbox, onComplete }: InboxCardProps) => {
         {/* menu */}
         <div className={"shrink-0"}>
           <Dropdown>
-            <DropdownTrigger>
+            <DropdownTrigger<HTMLButtonElement>>
               {(props) => <MenuDotsButton {...props} />}
             </DropdownTrigger>
           </Dropdown>

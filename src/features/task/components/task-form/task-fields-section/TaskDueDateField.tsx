@@ -25,7 +25,7 @@ const TaskDueDateField = <T extends FieldValues>({control, errors}: TaskDueDateF
 
                     return (
                         <Dropdown placement={"top-start"} open={open} onOpenChange={setOpen}>
-                            <DropdownTrigger>
+                            <DropdownTrigger<HTMLButtonElement>>
                                 {(props) => (
                                     <Button type={"button"} fullWidth={false} variant={"ghost"} {...props}
                                     >
