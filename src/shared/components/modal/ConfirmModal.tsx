@@ -42,7 +42,7 @@ const ConfirmModal = ({isOpen, title, description, confirmationMessage, type = "
                 </BaseModal.Body>
                 <BaseModal.Footer>
                     <Button variant={"secondary"} fullWidth={false} onClick={onClose}>{resolvedCancelText}</Button>
-                    <Button fullWidth={false} onClick={onConfirm} className={"text-error"}>{isLoading ? resolvedLoadingText : resolvedConfirmText}</Button>
+                    <Button fullWidth={false} onClick={onConfirm} className={"text-error"} disabled={isLoading}>{isLoading ? resolvedLoadingText : resolvedConfirmText}</Button>
                 </BaseModal.Footer>
             </BaseModal.Content>
 

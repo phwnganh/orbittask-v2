@@ -322,14 +322,19 @@
       "comment": {
         "placeholder": "Viết bình luận...",
         "submit": "Bình luận",
+        "submitting": "Đang gửi bình luận...",
         "reply": "Trả lời",
+        "replying": "Đang gửi trả lời...",
+        "edited": "Đã chỉnh sửa {{time}}",
+        "deleted": "Bình luận này đã bị xóa.",
         "empty": {
           "title": "Không có bình luận",
           "description": "Thêm bình luận để bắt đầu cuộc trò chuyện."
         },
         "remove": {
           "title": "Xóa bình luận",
-          "confirm": "Xóa"
+          "confirm": "Xóa",
+          "loading": "Đang xóa..."
         }
       },
       "activity": {

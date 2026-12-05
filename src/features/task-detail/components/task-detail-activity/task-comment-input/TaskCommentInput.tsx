@@ -19,7 +19,7 @@ const TaskCommentInput = ({
   const {t} = useAppTranslation();
   const [commentInput, setCommentInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const { mutate } = useAddComment();
+  const { mutate, isPending } = useAddComment();
 
   const isReplying = !!replyingTo;
 
@@ -90,13 +90,17 @@ const TaskCommentInput = ({
           </Button>
         )}
         <Button
-          disabled={!commentInput.trim()}
+          disabled={!commentInput.trim() || isPending}
           type={"button"}
           fullWidth={false}
           className={"w-full sm:w-auto"}
           onClick={handleSubmitComment}
         >
-          {isReplying ? t("comment.reply") : t("comment.submit")}
+          {isPending
+            ? t(isReplying ? "comment.replying" : "comment.submitting")
+            : isReplying
+              ? t("comment.reply")
+              : t("comment.submit")}
         </Button>
       </div>
     </div>

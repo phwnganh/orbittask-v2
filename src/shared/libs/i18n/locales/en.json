@@ -327,14 +327,19 @@
   "comment": {
     "placeholder": "Write a comment...",
     "submit": "Comment",
+    "submitting": "Commenting...",
     "reply": "Reply",
+    "replying": "Replying...",
+    "edited": "Edited {{time}}",
+    "deleted": "This comment has been deleted.",
     "empty": {
       "title": "No comments",
       "description": "Add a comment to start the conversation."
     },
     "remove": {
       "title": "Remove Comment",
-      "confirm": "Remove"
+      "confirm": "Remove",
+      "loading": "Removing..."
     }
   },
   "activity": {

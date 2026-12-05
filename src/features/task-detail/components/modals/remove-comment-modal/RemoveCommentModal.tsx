@@ -34,6 +34,7 @@ const RemoveCommentModal = ({taskId}: RemoveCommentModalProps) => {
             title={t("comment.remove.title")}
             cancelText={t("common.cancel")}
             confirmText={t("comment.remove.confirm")}
+            loadingText={t("comment.remove.loading")}
             description={selectedContent}
             isLoading={isPending}
         />
