@@ -347,7 +347,12 @@
         "changeStatus": "Thay đổi trạng thái:",
         "changePriority": "Thay đổi ưu tiên:",
         "changeAssignee": "Thay đổi người phụ trách:",
-        "changeDueDate": "Thay đổi ngày hết hạn:"
+        "changeDueDate": "Thay đổi ngày hết hạn:",
+        "emptyValue": "Chưa có nội dung",
+        "before": "Trước",
+        "after": "Sau",
+        "title": "Tiêu đề:",
+        "description": "Mô tả:"
       },
         "task": {
         "board": {

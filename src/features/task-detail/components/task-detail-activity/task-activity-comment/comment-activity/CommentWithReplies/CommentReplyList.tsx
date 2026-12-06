@@ -1,5 +1,5 @@
 import type { CommentWithReplies } from "@/features/task-detail/types/comment.type.ts";
-import CommentReplyItem from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentWithReplies/CommentReplyItem.tsx";
+import CommentReplyItem from "@/features/task-detail/components/task-detail-activity/task-activity-comment/comment-activity/CommentWithReplies/CommentReplyItem.tsx";
 import type { Task } from "@/features/task/types/task.type.ts";
 import type { Profile } from "@/features/auth/types/auth.type";
 

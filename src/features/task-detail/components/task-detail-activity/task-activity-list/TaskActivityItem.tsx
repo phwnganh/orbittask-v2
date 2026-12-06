@@ -1,5 +1,5 @@
 import type { Activity } from "@/features/task-detail/types/activity.type.ts";
-import TaskActivityHistory from "@/features/task-detail/components/task-detail-activity/task-activity-content/task-activity-history/TaskActivityHistory.tsx";
+import TaskActivityHistory from "@/features/task-detail/components/task-detail-activity/TaskActivityHistory.tsx";
 import type { Task } from "@/features/task/types/task.type.ts";
 import TaskActivityDisplayUserInfo from "../shared/TaskActivityDisplayUserInfo";
 import type { Profile } from "@/features/auth/types/auth.type";

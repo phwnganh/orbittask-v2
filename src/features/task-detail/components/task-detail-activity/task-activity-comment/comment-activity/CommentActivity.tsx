@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Textarea from "@/shared/components/inputs/Textarea.tsx";
 import Button from "@/shared/components/button/Button.tsx";
-import CommentActivityActions from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentActivityActions.tsx";
+import CommentActivityActions from "@/features/task-detail/components/task-detail-activity/task-activity-comment/comment-activity/CommentActivityActions.tsx";
 import { useCommentStore } from "@/features/task-detail/stores/comment.store.ts";
 import { useEditComment } from "@/features/task-detail/hooks/useEditComment.ts";
 import { useProfile } from "@/features/profile/hooks/useProfile.ts";

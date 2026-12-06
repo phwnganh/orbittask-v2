@@ -6,6 +6,7 @@ import TaskActivityDueDate from "@/features/task-detail/components/task-detail-a
 import type { Task } from "@/features/task/types/task.type.ts";
 import type { Profile } from "@/features/auth/types/auth.type";
 import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
+import TaskActivityContent from "./task-activity-content/TaskActivityContent";
 
 type TaskActivityContentProps = {
   activity: Activity;
@@ -27,7 +28,7 @@ const TaskActivityHistory = ({ activity, me }: TaskActivityContentProps) => {
       return <TaskActivityDueDate activity={activity}/>;
     case "content_changed":
       return (
-        <p className="mt-1 text-sm text-text-secondary">{t("activity.taskUpdated")}</p>
+        <TaskActivityContent activity={activity} />
       );
     case "assignee_changed":
       return <TaskActivityAssignee activity={activity} me={me} />;

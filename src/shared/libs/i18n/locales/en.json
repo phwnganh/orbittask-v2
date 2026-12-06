@@ -352,7 +352,12 @@
     "changeStatus": "Change Status:",
     "changePriority": "Change Priority:",
     "changeAssignee": "Change Assignee:",
-    "changeDueDate": "Change Due Date:"
+    "changeDueDate": "Change Due Date:",
+    "emptyValue": "Not set",
+    "before": "Before",
+    "after": "After",
+    "title": "Title:",
+    "description": "Description:"
   },
   "task": {
     "board": {
