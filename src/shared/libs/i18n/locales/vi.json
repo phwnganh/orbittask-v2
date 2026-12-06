@@ -13,6 +13,7 @@
     "clearAll": "Xóa tất cả",
     "change": "Thay đổi",
     "close": "Đóng",
+    "me": "Tôi",
     "types": {
       "project": "dự án",
       "task": "công việc",
@@ -161,6 +162,11 @@
     "title": "Công việc của tôi",
     "subtitle": "Theo dõi khối lượng công việc và thời hạn",
     "today": "Hôm nay",
+    "calendar": {
+      "previousMonth": "Tháng trước",
+      "nextMonth": "Tháng sau",
+      "selectedDate": "Ngày {{date}}"
+    },
     "taskCount": "{{count}} công việc",
     "stats": {
       "overdue": "{{count}} công việc quá hạn",
@@ -316,14 +322,19 @@
       "comment": {
         "placeholder": "Viết bình luận...",
         "submit": "Bình luận",
+        "submitting": "Đang gửi bình luận...",
         "reply": "Trả lời",
+        "replying": "Đang gửi trả lời...",
+        "edited": "Đã chỉnh sửa {{time}}",
+        "deleted": "Bình luận này đã bị xóa.",
         "empty": {
           "title": "Không có bình luận",
           "description": "Thêm bình luận để bắt đầu cuộc trò chuyện."
         },
         "remove": {
           "title": "Xóa bình luận",
-          "confirm": "Xóa"
+          "confirm": "Xóa",
+          "loading": "Đang xóa..."
         }
       },
       "activity": {
@@ -336,7 +347,12 @@
         "changeStatus": "Thay đổi trạng thái:",
         "changePriority": "Thay đổi ưu tiên:",
         "changeAssignee": "Thay đổi người phụ trách:",
-        "changeDueDate": "Thay đổi ngày hết hạn:"
+        "changeDueDate": "Thay đổi ngày hết hạn:",
+        "emptyValue": "Chưa có nội dung",
+        "before": "Trước",
+        "after": "Sau",
+        "title": "Tiêu đề:",
+        "description": "Mô tả:"
       },
         "task": {
         "board": {

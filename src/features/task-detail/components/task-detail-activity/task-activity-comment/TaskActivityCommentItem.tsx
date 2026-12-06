@@ -1,7 +1,7 @@
 import type { CommentWithReplies } from "@/features/task-detail/types/comment.type.ts";
 import type { Task } from "@/features/task/types/task.type.ts";
-import CommentActivity from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentActivity.tsx";
-import CommentReplyList from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentWithReplies/CommentReplyList.tsx";
+import CommentActivity from "@/features/task-detail/components/task-detail-activity/task-activity-comment/comment-activity/CommentActivity.tsx";
+import CommentReplyList from "@/features/task-detail/components/task-detail-activity/task-activity-comment/comment-activity/CommentWithReplies/CommentReplyList.tsx";
 import TaskActivityDisplayUserInfo from "../shared/TaskActivityDisplayUserInfo";
 import type { Profile } from "@/features/auth/types/auth.type";
 

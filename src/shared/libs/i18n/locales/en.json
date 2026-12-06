@@ -13,6 +13,7 @@
     "clearAll": "Clear All",
     "change": "Change",
     "close": "Close",
+    "me": "Me",
     "types": {
       "project": "project",
       "task": "task",
@@ -163,6 +164,11 @@
     "title": "My Tasks",
     "subtitle": "Track your workload and deadlines",
     "today": "Today",
+    "calendar": {
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "selectedDate": "{{date}}"
+    },
     "taskCount_one": "{{count}} task",
     "taskCount_other": "{{count}} tasks",
     "stats": {
@@ -321,14 +327,19 @@
   "comment": {
     "placeholder": "Write a comment...",
     "submit": "Comment",
+    "submitting": "Commenting...",
     "reply": "Reply",
+    "replying": "Replying...",
+    "edited": "Edited {{time}}",
+    "deleted": "This comment has been deleted.",
     "empty": {
       "title": "No comments",
       "description": "Add a comment to start the conversation."
     },
     "remove": {
       "title": "Remove Comment",
-      "confirm": "Remove"
+      "confirm": "Remove",
+      "loading": "Removing..."
     }
   },
   "activity": {
@@ -341,7 +352,12 @@
     "changeStatus": "Change Status:",
     "changePriority": "Change Priority:",
     "changeAssignee": "Change Assignee:",
-    "changeDueDate": "Change Due Date:"
+    "changeDueDate": "Change Due Date:",
+    "emptyValue": "Not set",
+    "before": "Before",
+    "after": "After",
+    "title": "Title:",
+    "description": "Description:"
   },
   "task": {
     "board": {

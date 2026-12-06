@@ -19,6 +19,10 @@ export type Activity = {
         to?: string;
         from_user?: ActivityProfile;
         to_user?: ActivityProfile;
+        new_title?: string;
+        old_title?: string;
+        new_description?: string;
+        old_description?: string;
     }
 
 }

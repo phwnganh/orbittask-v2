@@ -2,6 +2,8 @@ import type { Profile } from "@/features/auth/types/auth.type";
 import { getUserDisplayName } from "@/features/task-detail/utils/task-activity-user-display.util";
 import Avatar from "@/shared/components/avatar/Avatar";
 import { formatDistanceToNow } from "date-fns";
+import { enUS, vi } from "date-fns/locale";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 import type { ReactNode } from "react";
 
 type TaskActivityDisplayUserInfoProps = {
@@ -26,6 +28,8 @@ const TaskActivityDisplayUserInfo = ({
   children,
   me,
 }: TaskActivityDisplayUserInfoProps) => {
+  const { t, i18n } = useAppTranslation();
+  const locale = i18n.resolvedLanguage === "vi" ? vi : enUS;
   const displayName = getUserDisplayName(
     { id: userId, first_name: firstName, last_name: lastName },
     me?.id,
@@ -37,16 +41,16 @@ const TaskActivityDisplayUserInfo = ({
   const isUpdatedAtValid =
     updatedAtDate instanceof Date && !Number.isNaN(updatedAtDate.getTime());
   const createdAtLabel = isCreatedAtValid
-    ? formatDistanceToNow(createdAtDate, { addSuffix: true })
+    ? formatDistanceToNow(createdAtDate, { addSuffix: true, locale })
     : "";
 
   const updatedAtLabel = isUpdatedAtValid
-    ? formatDistanceToNow(updatedAtDate, { addSuffix: true })
+    ? formatDistanceToNow(updatedAtDate, { addSuffix: true, locale })
     : "";
 
   const timeLabel =
     showEdited && isUpdatedAtValid
-      ? `Edited ${updatedAtLabel}`
+      ? t("comment.edited", { time: updatedAtLabel })
       : createdAtLabel;
   return (
     <div className="flex min-w-0 gap-3 py-3">

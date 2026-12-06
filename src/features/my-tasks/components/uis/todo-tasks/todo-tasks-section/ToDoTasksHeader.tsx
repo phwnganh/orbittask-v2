@@ -10,10 +10,14 @@ type MyToDoTasksHeaderProps = {
 const ToDoTasksHeader = ({selectedDate, selectedDateTasks}: MyToDoTasksHeaderProps) => {
     const {t, i18n} = useAppTranslation();
     const locale = i18n.resolvedLanguage === "vi" ? vi : enUS;
+    const displayedDate = i18n.resolvedLanguage === "vi"
+        ? t("myTasks.calendar.selectedDate", {date: format(selectedDate, "dd/MM")})
+        : t("myTasks.calendar.selectedDate", {date: format(selectedDate, "MMMM d", {locale})});
+
     return (
         <div className={"mb-6"}>
             <h2 className={"text-base sm:text-lg font-semibold"}>
-                {format(selectedDate, "MMMM d", {locale})}
+                {displayedDate}
             </h2>
             <p className={"text-xs sm:text-sm text-text-secondary mt-1"}>
                 {format(selectedDate, "EEEE", {locale})} • {t("myTasks.taskCount", {count: selectedDateTasks?.length ?? 0})}

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Textarea from "@/shared/components/inputs/Textarea.tsx";
 import Button from "@/shared/components/button/Button.tsx";
-import CommentActivityActions from "@/features/task-detail/components/task-detail-activity/task-activity-content/comment-activity/CommentActivityActions.tsx";
+import CommentActivityActions from "@/features/task-detail/components/task-detail-activity/task-activity-comment/comment-activity/CommentActivityActions.tsx";
 import { useCommentStore } from "@/features/task-detail/stores/comment.store.ts";
 import { useEditComment } from "@/features/task-detail/hooks/useEditComment.ts";
 import { useProfile } from "@/features/profile/hooks/useProfile.ts";
 import type { Task } from "@/features/task/types/task.type.ts";
+import { useAppTranslation } from "@/shared/hooks/useAppTranslation";
 
 type CommentActivityProps = {
   task: Task;
@@ -26,6 +27,7 @@ const CommentActivity = ({
   const { mutate } = useEditComment();
   const { onOpenRemovingComment } = useCommentStore();
   const { data: user } = useProfile();
+  const { t } = useAppTranslation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isMe = user?.id === userId;
   const handleEditComment = () => {
@@ -56,7 +58,7 @@ const CommentActivity = ({
   if (content === "") {
     return (
       <p className={"italic text-text-secondary"}>
-        This comment has been deleted.
+        {t("comment.deleted")}
       </p>
     );
   }
@@ -88,7 +90,7 @@ const CommentActivity = ({
                 setEditing(false);
               }}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
 
             <Button
@@ -97,7 +99,7 @@ const CommentActivity = ({
               size={"sm"}
               onClick={handleEditComment}
             >
-              Save
+              {t("common.save")}
             </Button>
           </div>
         </>
